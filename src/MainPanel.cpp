@@ -215,10 +215,10 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 	cpuSlider->setColour(Slider::thumbColourId, ColourScheme::getInstance().colours[L"CPU Meter Colour"]);
 
 	//Setup the DrawableButton images.
-	playImage = loadSVGFromMemory(Vectors::playbutton_svg,
-								  Vectors::playbutton_svgSize);
-	pauseImage = loadSVGFromMemory(Vectors::pausebutton_svg,
-								   Vectors::pausebutton_svgSize);
+	playImage.reset(loadSVGFromMemory(Vectors::playbutton_svg,
+								  Vectors::playbutton_svgSize));
+	pauseImage.reset(loadSVGFromMemory(Vectors::pausebutton_svg,
+								   Vectors::pausebutton_svgSize));
 	playButton->setImages(playImage.get());
 	playButton->setColour(DrawableButton::backgroundColourId,
 						  buttonCol);
@@ -351,7 +351,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
     //[Constructor] You can add your own custom stuff here..
 
 	//Setup the program change warning.
-	warningBox = new CallOutBox(warningText, patchComboBox->getBounds(), this);
+	warningBox = std::make_unique<CallOutBox>(warningText, patchComboBox->getBounds(), this);
 	warningBox->setVisible(false);
 
 	//Start timers.
@@ -1717,7 +1717,7 @@ Drawable *MainPanel::loadSVGFromMemory(const void *dataToInitialiseFrom,
 	XmlDocument doc(memBlock.toString());
 	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
-	retval = Drawable::createFromSVG(*svgData);
+	retval = svgData ? Drawable::createFromSVG(*svgData).release() : nullptr;
 
 	return retval;
 }

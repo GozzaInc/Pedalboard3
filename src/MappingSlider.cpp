@@ -318,7 +318,8 @@ void MappingSlider::lookAndFeelChanged()
                                                                  : getTextFromValue (currentValue.getValue()));
 
         valueBox = nullptr;
-        addAndMakeVisible (valueBox = createMappingSliderTextBox (*this));
+        valueBox.reset (createMappingSliderTextBox (*this));
+        addAndMakeVisible (valueBox.get());
 
         valueBox->setWantsKeyboardFocus (false);
         valueBox->setText (previousTextBoxContent, dontSendNotification);
@@ -340,10 +341,12 @@ void MappingSlider::lookAndFeelChanged()
 
     if (style == IncDecButtons)
     {
-        addAndMakeVisible (incButton = createMappingSliderButton (true));
+        incButton.reset (createMappingSliderButton (true));
+        addAndMakeVisible (incButton.get());
         incButton->addListener (this);
 
-        addAndMakeVisible (decButton = createMappingSliderButton (false));
+        decButton.reset (createMappingSliderButton (false));
+        addAndMakeVisible (decButton.get());
         decButton->addListener (this);
 
         if (incDecButtonMode != incDecButtonsNotDraggable)
@@ -354,10 +357,10 @@ void MappingSlider::lookAndFeelChanged()
         else
         {
             incButton->setRepeatSpeed (300, 100, 20);
-            incButton->addMouseListener (decButton, false);
+            incButton->addMouseListener (decButton.get(), false);
 
             decButton->setRepeatSpeed (300, 100, 20);
-            decButton->addMouseListener (incButton, false);
+            decButton->addMouseListener (incButton.get(), false);
         }
 
         incButton->setTooltip (getTooltip());

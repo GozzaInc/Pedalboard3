@@ -80,8 +80,8 @@ void LevelProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 1);
 
-	dataLeft = buffer.getSampleData(0);
-	dataRight = buffer.getSampleData(1);
+	dataLeft = buffer.getWritePointer(0);
+	dataRight = buffer.getWritePointer(1);
 
 	for(i=0;i<buffer.getNumSamples();++i)
 	{
@@ -191,7 +191,7 @@ void FilePlayerProcessor::setFile(const File& phil)
 	//Unload the previous file source and delete it.
     transportSource.stop();
     transportSource.setSource(0);
-    soundFileSource = 0;
+    soundFileSource.reset();
 
     //Get a format manager and set it up with the basic types (wav and aiff).
     /*AudioFormatManager formatManager;
@@ -202,7 +202,7 @@ void FilePlayerProcessor::setFile(const File& phil)
 
     if(reader != 0)
     {
-        soundFileSource = new AudioFormatReaderSource(reader, true);
+        soundFileSource = std::make_unique<AudioFormatReaderSource>(reader, true);
 		soundFileSource->setLooping(looping);
 
 		if(soundFileSource->getTotalLength() < 32768)
@@ -211,7 +211,7 @@ void FilePlayerProcessor::setFile(const File& phil)
 			readAheadSize = 32768;
 
         //Plug it into our transport source.
-        transportSource.setSource(soundFileSource,
+        transportSource.setSource(soundFileSource.get(),
                                   readAheadSize, //Tells it to buffer this many samples ahead.
 								  &(AudioThumbnailCacheSingleton::getInstance().getTimeSliceThread()));
     }
@@ -549,8 +549,8 @@ void OutputToggleProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 1);
 
-	data[0] = buffer.getSampleData(0);
-	data[1] = buffer.getSampleData(1);
+	data[0] = buffer.getWritePointer(0);
+	data[1] = buffer.getWritePointer(1);
 
 	/*if(!toggle)
 	{
@@ -695,8 +695,8 @@ void VuMeterProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 1);
 
-	dataLeft = buffer.getSampleData(0);
-	dataRight = buffer.getSampleData(1);
+	dataLeft = buffer.getWritePointer(0);
+	dataRight = buffer.getWritePointer(1);
 
 	for(i=0;i<buffer.getNumSamples();++i)
 	{
@@ -921,8 +921,8 @@ void RecorderProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 1);
 
-	data[0] = buffer.getSampleData(0);
-	data[1] = buffer.getSampleData(1);
+	data[0] = buffer.getWritePointer(0);
+	data[1] = buffer.getWritePointer(1);
 
 	if(recording && threadWriter)
 	{
@@ -1116,13 +1116,13 @@ void MetronomeProcessor::setAccentFile(const File& phil)
 	//Unload the previous file source and delete it.
     transportSource[0].stop();
     transportSource[0].setSource(0);
-    soundFileSource[0] = 0;
+    soundFileSource[0].reset();
 
 	AudioFormatReader *reader = AudioFormatManagerSingleton::getInstance().createReaderFor(phil);
 
     if(reader != 0)
     {
-        soundFileSource[0] = new AudioFormatReaderSource(reader, true);
+        soundFileSource[0] = std::make_unique<AudioFormatReaderSource>(reader, true);
 		soundFileSource[0]->setLooping(false);
 
 		if(soundFileSource[0]->getTotalLength() < 32768)
@@ -1131,7 +1131,7 @@ void MetronomeProcessor::setAccentFile(const File& phil)
 			readAheadSize = 32768;
 
         //Plug it into our transport source.
-        transportSource[0].setSource(soundFileSource[0],
+        transportSource[0].setSource(soundFileSource[0].get(),
 									 readAheadSize, //Tells it to buffer this many samples ahead.
 									 &(AudioThumbnailCacheSingleton::getInstance().getTimeSliceThread()));
     }
@@ -1149,13 +1149,13 @@ void MetronomeProcessor::setClickFile(const File& phil)
 	//Unload the previous file source and delete it.
     transportSource[1].stop();
     transportSource[1].setSource(0);
-    soundFileSource[1] = 0;
+    soundFileSource[1].reset();
 
 	AudioFormatReader *reader = AudioFormatManagerSingleton::getInstance().createReaderFor(phil);
 
     if(reader != 0)
     {
-        soundFileSource[1] = new AudioFormatReaderSource(reader, true);
+        soundFileSource[1] = std::make_unique<AudioFormatReaderSource>(reader, true);
 		soundFileSource[1]->setLooping(false);
 
 		if(soundFileSource[1]->getTotalLength() < 32768)
@@ -1164,7 +1164,7 @@ void MetronomeProcessor::setClickFile(const File& phil)
 			readAheadSize = 32768;
 
         //Plug it into our transport source.
-        transportSource[1].setSource(soundFileSource[1],
+        transportSource[1].setSource(soundFileSource[1].get(),
 									 readAheadSize, //Tells it to buffer this many samples ahead.
 									 &(AudioThumbnailCacheSingleton::getInstance().getTimeSliceThread()));
     }
@@ -1241,7 +1241,7 @@ void MetronomeProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 0);
 
-	data = buffer.getSampleData(0);
+	data = buffer.getWritePointer(0);
 
 	//Clear the buffer first.
 	for(i=0;i<numSamples;++i)
@@ -1879,13 +1879,13 @@ void LooperProcessor::processBlock(AudioSampleBuffer &buffer,
 
 	jassert(buffer.getNumChannels() > 1);
 
-	data[0] = buffer.getSampleData(0);
-	data[1] = buffer.getSampleData(1);
+	data[0] = buffer.getWritePointer(0);
+	data[1] = buffer.getWritePointer(1);
 
 	inputAudio.copyFrom(0, 0, buffer, 0, 0, numSamples);
 	inputAudio.copyFrom(1, 0, buffer, 1, 0, numSamples);
-	inputData[0] = inputAudio.getSampleData(0);
-	inputData[1] = inputAudio.getSampleData(1);
+	inputData[0] = inputAudio.getWritePointer(0);
+	inputData[1] = inputAudio.getWritePointer(1);
 
 	if(recording && threadWriter)
 	{
@@ -1940,7 +1940,7 @@ void LooperProcessor::processBlock(AudioSampleBuffer &buffer,
 			loopBuffer[loopIndex]->copyFrom(0, loopPos, buffer, 0, 0, i);
 			loopBuffer[loopIndex]->copyFrom(1, loopPos, buffer, 1, 0, i);
 
-			tempf = loopBuffer[loopIndex]->getSampleData(0, 0)[0];
+			tempf = loopBuffer[loopIndex]->getWritePointer(0, 0)[0];
 			tempf = fadeInBuffer[0][127];
 			if(i < samplesToRecord)
 			{
@@ -2061,11 +2061,11 @@ void LooperProcessor::processBlock(AudioSampleBuffer &buffer,
 				fadeInCount = loopLength;
 		}
 
-		tempf = loopBuffer[loopIndex]->getSampleData(0, 0)[0];
+		tempf = loopBuffer[loopIndex]->getWritePointer(0, 0)[0];
 		if(autoPlayFade < 1.0f)
 		{
-			buffer.addFromWithRamp(0, 0, loopBuffer[loopIndex]->getSampleData(0, loopPos), i, 0.0f, loopLevel);
-			buffer.addFromWithRamp(1, 0, loopBuffer[loopIndex]->getSampleData(1, loopPos), i, 0.0f, loopLevel);
+			buffer.addFromWithRamp(0, 0, loopBuffer[loopIndex]->getWritePointer(0, loopPos), i, 0.0f, loopLevel);
+			buffer.addFromWithRamp(1, 0, loopBuffer[loopIndex]->getWritePointer(1, loopPos), i, 0.0f, loopLevel);
 			autoPlayFade = 1.0f;
 		}
 		else
@@ -2096,7 +2096,7 @@ void LooperProcessor::processBlock(AudioSampleBuffer &buffer,
 
 			buffer.addFrom(0, i, *(loopBuffer[loopIndex]), 0, loopPos, (numSamples-i), loopLevel);
 			buffer.addFrom(1, i, *(loopBuffer[loopIndex]), 1, loopPos, (numSamples-i), loopLevel);
-			tempf = buffer.getSampleData(0, 0)[0];
+			tempf = buffer.getWritePointer(0, 0)[0];
 
 			loopPos = numSamples-i;
 		}

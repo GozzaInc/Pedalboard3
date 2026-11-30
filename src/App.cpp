@@ -147,7 +147,8 @@ DocumentWindow(L"Pedalboard 2", Colours::black, DocumentWindow::allButtons)
 			ColourScheme::getInstance().loadPreset(scheme);
 	}
 
-	LookAndFeel::setDefaultLookAndFeel(laf = new BranchesLAF());
+	laf = std::make_unique<BranchesLAF>();
+	LookAndFeel::setDefaultLookAndFeel(laf.get());
 	setResizable(true, false);
 	setContentOwned(mainPanel = new MainPanel(&commandManager), true);
 	//mainPanel->setCommandManager(&commandManager);

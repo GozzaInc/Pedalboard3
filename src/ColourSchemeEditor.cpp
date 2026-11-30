@@ -396,7 +396,7 @@ Drawable *ColourSchemeEditor::loadSVGFromMemory(const void *dataToInitialiseFrom
 	XmlDocument doc(memBlock.toString());
 	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
-	retval = Drawable::createFromSVG(*svgData);
+	retval = svgData ? Drawable::createFromSVG(*svgData).release() : nullptr;
 
 	return retval;
 }

@@ -80,10 +80,10 @@ LooperControl::LooperControl (LooperProcessor *proc, AudioThumbnail *thumbnail)
 
 	playing = false;
 
-	playImage = JuceHelperStuff::loadSVGFromMemory(Vectors::playbutton_svg,
-												   Vectors::playbutton_svgSize);
-	pauseImage = JuceHelperStuff::loadSVGFromMemory(Vectors::pausebutton_svg,
-												    Vectors::pausebutton_svgSize);
+	playImage.reset(JuceHelperStuff::loadSVGFromMemory(Vectors::playbutton_svg,
+												   Vectors::playbutton_svgSize));
+	pauseImage.reset(JuceHelperStuff::loadSVGFromMemory(Vectors::pausebutton_svg,
+												    Vectors::pausebutton_svgSize));
 	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
 							   ColourScheme::getInstance().colours[L"Button Colour"]);
@@ -94,10 +94,10 @@ LooperControl::LooperControl (LooperProcessor *proc, AudioThumbnail *thumbnail)
 
 	recording = false;
 
-	recordImage = JuceHelperStuff::loadSVGFromMemory(Vectors::recordbutton_svg,
-													 Vectors::recordbutton_svgSize);
-	stopImage = JuceHelperStuff::loadSVGFromMemory(Vectors::stopbutton_svg,
-												   Vectors::stopbutton_svgSize);
+	recordImage.reset(JuceHelperStuff::loadSVGFromMemory(Vectors::recordbutton_svg,
+													 Vectors::recordbutton_svgSize));
+	stopImage.reset(JuceHelperStuff::loadSVGFromMemory(Vectors::stopbutton_svg,
+												   Vectors::stopbutton_svgSize));
 	recordButton->setImages(recordImage.get());
 	recordButton->setColour(DrawableButton::backgroundColourId,
 						    ColourScheme::getInstance().colours[L"Button Colour"]);

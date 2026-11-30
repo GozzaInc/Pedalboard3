@@ -109,10 +109,10 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
 
 	String tempstr;
 
-	playImage = loadSVGFromMemory(Vectors::playbutton_svg,
-								  Vectors::playbutton_svgSize);
-	pauseImage = loadSVGFromMemory(Vectors::pausebutton_svg,
-								   Vectors::pausebutton_svgSize);
+	playImage.reset(loadSVGFromMemory(Vectors::playbutton_svg,
+								  Vectors::playbutton_svgSize));
+	pauseImage.reset(loadSVGFromMemory(Vectors::pausebutton_svg,
+								   Vectors::pausebutton_svgSize));
 	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
 							   ColourScheme::getInstance().colours[L"Button Colour"]);
@@ -339,7 +339,7 @@ Drawable *MetronomeControl::loadSVGFromMemory(const void *dataToInitialiseFrom,
 	XmlDocument doc(memBlock.toString());
 	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
-	retval = Drawable::createFromSVG(*svgData);
+	retval = svgData ? Drawable::createFromSVG(*svgData).release() : nullptr;
 
 	return retval;
 }

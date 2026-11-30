@@ -35,7 +35,7 @@ void LogFile::start()
 		tempstr << String(timmy.getHours()).paddedLeft('0', 2) << ".";
 		tempstr << String(timmy.getMinutes()).paddedLeft('0', 2) << ".";
 		tempstr << String(timmy.getSeconds()).paddedLeft('0', 2) << ".txt";
-		logFile = new FileOutputStream(File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("Pedalboard2").getChildFile(tempstr));
+		logFile = std::make_unique<FileOutputStream>(File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("Pedalboard2").getChildFile(tempstr));
 
 		if(logFile->failedToOpen())
 		{
