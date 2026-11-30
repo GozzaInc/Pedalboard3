@@ -219,7 +219,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 								  Vectors::playbutton_svgSize);
 	pauseImage = loadSVGFromMemory(Vectors::pausebutton_svg,
 								   Vectors::pausebutton_svgSize);
-	playButton->setImages(playImage);
+	playButton->setImages(playImage.get());
 	playButton->setColour(DrawableButton::backgroundColourId,
 						  buttonCol);
 	playButton->setColour(DrawableButton::backgroundOnColourId,
@@ -228,7 +228,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 
 	std::unique_ptr<Drawable> rtzImage(loadSVGFromMemory(Vectors::rtzbutton_svg,
 													   Vectors::rtzbutton_svgSize));
-	rtzButton->setImages(rtzImage);
+	rtzButton->setImages(rtzImage.get());
 	rtzButton->setColour(DrawableButton::backgroundColourId,
 						 buttonCol);
 	rtzButton->setColour(DrawableButton::backgroundOnColourId,
@@ -1305,9 +1305,9 @@ void MainPanel::changeListenerCallback(ChangeBroadcaster *changedObject)
 	if(changedObject == MainTransport::getInstance())
 	{
 		if(MainTransport::getInstance()->getState())
-			playButton->setImages(pauseImage);
+			playButton->setImages(pauseImage.get());
 		else
-			playButton->setImages(playImage);
+			playButton->setImages(playImage.get());
 
 		//To decrement the counter.
 		MainTransport::getInstance()->getReturnToZero();

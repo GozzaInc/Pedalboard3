@@ -84,7 +84,7 @@ LooperControl::LooperControl (LooperProcessor *proc, AudioThumbnail *thumbnail)
 												   Vectors::playbutton_svgSize);
 	pauseImage = JuceHelperStuff::loadSVGFromMemory(Vectors::pausebutton_svg,
 												    Vectors::pausebutton_svgSize);
-	playPauseButton->setImages(playImage);
+	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
 							   ColourScheme::getInstance().colours[L"Button Colour"]);
 	playPauseButton->setColour(DrawableButton::backgroundOnColourId,
@@ -98,7 +98,7 @@ LooperControl::LooperControl (LooperProcessor *proc, AudioThumbnail *thumbnail)
 													 Vectors::recordbutton_svgSize);
 	stopImage = JuceHelperStuff::loadSVGFromMemory(Vectors::stopbutton_svg,
 												   Vectors::stopbutton_svgSize);
-	recordButton->setImages(recordImage);
+	recordButton->setImages(recordImage.get());
 	recordButton->setColour(DrawableButton::backgroundColourId,
 						    ColourScheme::getInstance().colours[L"Button Colour"]);
 	recordButton->setColour(DrawableButton::backgroundOnColourId,
@@ -109,7 +109,7 @@ LooperControl::LooperControl (LooperProcessor *proc, AudioThumbnail *thumbnail)
 	//Used to make sure we're playing if the processor is already playing.
 	changeListenerCallback(processor);
 
-	rtzButton->setImages(rtzImage);
+	rtzButton->setImages(rtzImage.get());
 	rtzButton->setColour(DrawableButton::backgroundColourId,
 					     ColourScheme::getInstance().colours[L"Button Colour"]);
 	rtzButton->setColour(DrawableButton::backgroundOnColourId,
@@ -223,9 +223,9 @@ void LooperControl::buttonClicked (Button* buttonThatWasClicked)
 	else if(buttonThatWasClicked == playPauseButton)
 	{
 		if(!playing)
-			playPauseButton->setImages(pauseImage);
+			playPauseButton->setImages(pauseImage.get());
 		else
-			playPauseButton->setImages(playImage);
+			playPauseButton->setImages(playImage.get());
 		playing = !playing;
 		processor->setParameter(LooperProcessor::Play, 1.0f);
 	}
@@ -243,7 +243,7 @@ void LooperControl::buttonClicked (Button* buttonThatWasClicked)
 			//fileDisplay->setFile(File::nonexistent);
 			if(playing)
 			{
-				playPauseButton->setImages(playImage);
+				playPauseButton->setImages(playImage.get());
 				playing = false;
 				processor->setParameter(LooperProcessor::Play, 1.0f);
 			}
@@ -302,28 +302,28 @@ void LooperControl::changeListenerCallback(ChangeBroadcaster *source)
 
 		if(processor->isRecording())
 		{
-			playPauseButton->setImages(playImage);
+			playPauseButton->setImages(playImage.get());
 			playPauseButton->setEnabled(false);
 
 			if(!recording)
 				fileDisplay->setFile(File::nonexistent);
-			recordButton->setImages(stopImage);
+			recordButton->setImages(stopImage.get());
 			recording = true;
 		}
 		else
 		{
 			playPauseButton->setEnabled(true);
-			recordButton->setImages(recordImage);
+			recordButton->setImages(recordImage.get());
 			recording = false;
 
 			if(processor->isPlaying())
 			{
-				playPauseButton->setImages(pauseImage);
+				playPauseButton->setImages(pauseImage.get());
 				playing = true;
 			}
 			else
 			{
-				playPauseButton->setImages(playImage);
+				playPauseButton->setImages(playImage.get());
 				playing = false;
 			}
 		}

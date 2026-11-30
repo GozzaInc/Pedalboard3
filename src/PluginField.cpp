@@ -1048,7 +1048,7 @@ XmlElement *PluginField::getXml() const
 	}
 
 	//Set the patch tempo.
-	retval->setAttribute(L"tempo", tempo);
+	retval->setAttribute("tempo", tempo);
 
 	//Add FilterGraph.
 	retval->addChildElement(signalPath->createXml(oscManager));
@@ -1112,7 +1112,7 @@ void PluginField::loadFromXml(XmlElement *patch)
 	clearMappings();
 	if(patch)
 	{
-		tempo = patch->getDoubleAttribute(L"tempo", 120.0);
+		tempo = patch->getDoubleAttribute("tempo", 120.0);
 
 		signalPath->clear(false, false, false);
 		signalPath->restoreFromXml(*(patch->getChildByName("FILTERGRAPH")),

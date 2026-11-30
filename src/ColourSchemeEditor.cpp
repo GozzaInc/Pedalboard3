@@ -79,15 +79,15 @@ ColourSchemeEditor::ColourSchemeEditor ()
 	std::unique_ptr<Drawable> deleteImage(loadSVGFromMemory(Vectors::deletebutton_svg,
 													      Vectors::deletebutton_svgSize));
 	
-	newButton->setImages(newImage);
+	newButton->setImages(newImage.get());
 	newButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	newButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 	newButton->setTooltip(L"New colour scheme");
-	saveButton->setImages(saveImage);
+	saveButton->setImages(saveImage.get());
 	saveButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	saveButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 	saveButton->setTooltip(L"Save current colour scheme");
-	deleteButton->setImages(deleteImage);
+	deleteButton->setImages(deleteImage.get());
 	deleteButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	deleteButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 	deleteButton->setTooltip(L"Delete selected colour scheme");

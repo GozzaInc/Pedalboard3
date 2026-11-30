@@ -115,7 +115,7 @@ dragY(0)
 
 		bypassButton = new DrawableButton("BypassFilterButton",
 										  DrawableButton::ImageOnButtonBackground);
-		bypassButton->setImages(bypassOff, nullptr, nullptr, nullptr, bypassOn);
+		bypassButton->setImages(bypassOff.get(), nullptr, nullptr, nullptr, bypassOn.get());
 		bypassButton->setClickingTogglesState(true);
 		bypassButton->setBounds(getWidth()-30, getHeight()-30, 20, 20);
 		bypassButton->addListener(this);
@@ -123,7 +123,7 @@ dragY(0)
 
 		deleteButton = new DrawableButton("DeleteFilterButton",
 										  DrawableButton::ImageRaw);
-		deleteButton->setImages(closeUp, closeOver, closeDown);
+		deleteButton->setImages(closeUp.get(), closeOver.get(), closeDown.get());
 		deleteButton->setEdgeIndent(0);
 		deleteButton->setBounds(getWidth()-17, 5, 12, 12);
 		deleteButton->addListener(this);

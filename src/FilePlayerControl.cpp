@@ -80,7 +80,7 @@ FilePlayerControl::FilePlayerControl (FilePlayerProcessor *proc)
 												   Vectors::playbutton_svgSize);
 	pauseImage = JuceHelperStuff::loadSVGFromMemory(Vectors::pausebutton_svg,
 												    Vectors::pausebutton_svgSize);
-	playPauseButton->setImages(playImage);
+	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
 							   ColourScheme::getInstance().colours[L"Button Colour"]);
 	playPauseButton->setColour(DrawableButton::backgroundOnColourId,
@@ -91,7 +91,7 @@ FilePlayerControl::FilePlayerControl (FilePlayerProcessor *proc)
 	//Used to make sure we're playing if the processor is already playing.
 	changeListenerCallback(processor);
 
-	rtzButton->setImages(rtzImage);
+	rtzButton->setImages(rtzImage.get());
 	rtzButton->setColour(DrawableButton::backgroundColourId,
 					     ColourScheme::getInstance().colours[L"Button Colour"]);
 	rtzButton->setColour(DrawableButton::backgroundOnColourId,
@@ -201,20 +201,19 @@ void FilePlayerControl::buttonClicked (Button* buttonThatWasClicked)
 
     //[UserbuttonClicked_Post]
 	else if(buttonThatWasClicked == playPauseButton)
-{
-    if(!playing)
-        playPauseButton->setImages(pauseImage.get());
-    else
-        playPauseButton->setImages(playImage.get());
-
-    playing = !playing;
-    processor->setParameter(FilePlayerProcessor::Play, 1.0f);
-}
-else if(buttonThatWasClicked == rtzButton)
-{
-    processor->setParameter(FilePlayerProcessor::ReturnToZero, 1.0f);
-    fileDisplay->setReadPointer(0.0f);
-}
+	{
+		if(!playing)
+			playPauseButton->setImages(pauseImage.get());
+		else
+			playPauseButton->setImages(playImage.get());
+		playing = !playing;
+		processor->setParameter(FilePlayerProcessor::Play, 1.0f);
+	}
+	else if(buttonThatWasClicked == rtzButton)
+	{
+		processor->setParameter(FilePlayerProcessor::ReturnToZero, 1.0f);
+		fileDisplay->setReadPointer(0.0f);
+	}
     //[/UserbuttonClicked_Post]
 }
 
@@ -251,12 +250,12 @@ void FilePlayerControl::changeListenerCallback(ChangeBroadcaster *source)
 	{
 		if(processor->isPlaying())
 		{
-			playPauseButton->setImages(pauseImage);
+			playPauseButton->setImages(pauseImage.get());
 			playing = true;
 		}
 		else
 		{
-			playPauseButton->setImages(playImage);
+			playPauseButton->setImages(playImage.get());
 			playing = false;
 		}
 		fileDisplay->setReadPointer((float)processor->getReadPosition());

@@ -251,7 +251,7 @@ processor(proc)
 
 	toggleButton = new DrawableButton("toggleButton",
 									  DrawableButton::ImageFitted);
-	toggleButton->setImages(im1, 0, 0, 0, im2);
+	toggleButton->setImages(im1.get(), nullptr, nullptr, nullptr, im2.get());
 	toggleButton->setColour(DrawableButton::backgroundColourId,
 							Colours::transparentBlack);
 	toggleButton->setColour(DrawableButton::backgroundOnColourId,
@@ -300,7 +300,7 @@ setPos(false)
 
 	toggleButton = new DrawableButton("toggleButton",
 									  DrawableButton::ImageFitted);
-	toggleButton->setImages(im1, 0, 0, 0, im2);
+	toggleButton->setImages(im1.get(), nullptr, nullptr, nullptr, im2.get());
 	toggleButton->setColour(DrawableButton::backgroundColourId,
 							Colours::transparentBlack);
 	toggleButton->setColour(DrawableButton::backgroundOnColourId,

@@ -141,7 +141,7 @@ void FilterGraph::addFilter (const PluginDescription* desc, double x, double y)
         if (instance != 0)
             node = graph.addNode (std::unique_ptr<AudioProcessor>(instance));
 
-        if (node != 0)
+        if (node != nullptr)
         {
             node->properties.set ("x", x);
             node->properties.set ("y", y);
@@ -169,7 +169,7 @@ void FilterGraph::addFilter(AudioPluginInstance *plugin, double x, double y)
         if(plugin != 0)
             node = graph.addNode(std::unique_ptr<AudioProcessor>(instance));
 
-        if (node != nullptr)
+        if(node != nullptr)
         {
             node->properties.set("x", x);
             node->properties.set("y", y);
@@ -208,7 +208,7 @@ void FilterGraph::setNodePosition (const int nodeId, double x, double y)
 {
     const AudioProcessorGraph::Node::Ptr n (graph.getNodeForId (AudioProcessorGraph::NodeID((uint32)nodeId)));
 
-    if (n != 0)
+    if (n != nullptr)
     {
         n->properties.set ("x", jlimit (0.0, 1.0, x));
         n->properties.set ("y", jlimit (0.0, 1.0, y));
@@ -221,7 +221,7 @@ void FilterGraph::getNodePosition (const int nodeId, double& x, double& y) const
 
     const AudioProcessorGraph::Node::Ptr n (graph.getNodeForId (AudioProcessorGraph::NodeID((uint32)nodeId)));
 
-    if (n != 0)
+    if (n != nullptr)
     {
         //x = n->properties.getDoubleValue ("x");
         x = n->properties.getWithDefault ("x", 0.0);
@@ -320,7 +320,7 @@ Result FilterGraph::loadDocument (const File& file)
     /*XmlDocument doc (file);
     XmlElement* xml = doc.getDocumentElement().release();
 
-    if (xml == 0 || ! xml->hasTagName (L"FILTERGRAPH"))
+    if (xml == 0 || ! xml->hasTagName ("FILTERGRAPH"))
     {
         delete xml;
 		return Result::fail("Not a valid filter graph file");
@@ -379,21 +379,21 @@ static XmlElement* createNodeXml(AudioProcessorGraph::Node* const node,
     }
 
     XmlElement* e = new XmlElement ("FILTER");
-    e->setAttribute(L"uid", (int) node->nodeID.uid);
-    /*e->setAttribute(L"x", node->properties.getDoubleValue("x"));
-    e->setAttribute(L"y", node->properties.getDoubleValue("y"));
-    e->setAttribute(L"uiLastX", node->properties.getIntValue("uiLastX"));
-    e->setAttribute(L"uiLastY", node->properties.getIntValue("uiLastY"));*/
-    e->setAttribute(L"x", (double)node->properties.getWithDefault("x", 0.0));
-    e->setAttribute(L"y", (double)node->properties.getWithDefault("y", 0.0));
-    e->setAttribute(L"uiLastX", (int)node->properties.getWithDefault("uiLastX", 0.0));
-    e->setAttribute(L"uiLastY", (int)node->properties.getWithDefault("uiLastY", 0.0));
-    e->setAttribute(L"windowOpen", (bool)node->properties.getWithDefault("windowOpen", false));
-	e->setAttribute(L"program", node->getProcessor()->getCurrentProgram());
+    e->setAttribute("uid", (int) node->nodeID.uid);
+    /*e->setAttribute("x", node->properties.getDoubleValue("x"));
+    e->setAttribute("y", node->properties.getDoubleValue("y"));
+    e->setAttribute("uiLastX", node->properties.getIntValue("uiLastX"));
+    e->setAttribute("uiLastY", node->properties.getIntValue("uiLastY"));*/
+    e->setAttribute("x", (double)node->properties.getWithDefault("x", 0.0));
+    e->setAttribute("y", (double)node->properties.getWithDefault("y", 0.0));
+    e->setAttribute("uiLastX", (int)node->properties.getWithDefault("uiLastX", 0.0));
+    e->setAttribute("uiLastY", (int)node->properties.getWithDefault("uiLastY", 0.0));
+    e->setAttribute("windowOpen", (bool)node->properties.getWithDefault("windowOpen", false));
+	e->setAttribute("program", node->getProcessor()->getCurrentProgram());
 	if(bypassable)
 	{
-		e->setAttribute(L"oscMIDIAddress", oscManager.getMIDIProcessorAddress(bypassable));
-		e->setAttribute(L"MIDIChannel", bypassable->getMIDIChannel());
+		e->setAttribute("oscMIDIAddress", oscManager.getMIDIProcessorAddress(bypassable));
+		e->setAttribute("MIDIChannel", bypassable->getMIDIChannel());
 	}
 
     PluginDescription pd;
@@ -449,10 +449,10 @@ void FilterGraph::createNodeFromXml(const XmlElement& xml,
     if (instance == 0)
         return;
 
-    AudioProcessorGraph::Node::Ptr node (graph.addNode (std::unique_ptr<AudioProcessor>(instance), AudioProcessorGraph::NodeID((uint32)xml.getIntAttribute (L"uid"))));
+    AudioProcessorGraph::Node::Ptr node (graph.addNode (std::unique_ptr<AudioProcessor>(instance), AudioProcessorGraph::NodeID((uint32)xml.getIntAttribute ("uid"))));
 
     if (!node) return;
-    const XmlElement* const state = xml.getChildByName (L"STATE");
+    const XmlElement* const state = xml.getChildByName ("STATE");
 
     if (state != 0)
     {
@@ -462,11 +462,11 @@ void FilterGraph::createNodeFromXml(const XmlElement& xml,
         node->getProcessor()->setStateInformation (m.getData(), m.getSize());
     }
 
-    node->properties.set ("x", xml.getDoubleAttribute (L"x"));
-    node->properties.set ("y", xml.getDoubleAttribute (L"y"));
-    node->properties.set ("uiLastX", xml.getIntAttribute (L"uiLastX"));
-    node->properties.set ("uiLastY", xml.getIntAttribute (L"uiLastY"));
-    node->properties.set ("windowOpen", xml.getIntAttribute (L"windowOpen"));
+    node->properties.set ("x", xml.getDoubleAttribute ("x"));
+    node->properties.set ("y", xml.getDoubleAttribute ("y"));
+    node->properties.set ("uiLastX", xml.getIntAttribute ("uiLastX"));
+    node->properties.set ("uiLastY", xml.getIntAttribute ("uiLastY"));
+    node->properties.set ("windowOpen", xml.getIntAttribute ("windowOpen"));
 
 	midiAddress = xml.getStringAttribute("oscMIDIAddress");
 	if(bypassable)
@@ -477,7 +477,7 @@ void FilterGraph::createNodeFromXml(const XmlElement& xml,
 		bypassable->setMIDIChannel(xml.getIntAttribute("MIDIChannel"));
 	}
 
-	node->getProcessor()->setCurrentProgram(xml.getIntAttribute(L"program"));
+	node->getProcessor()->setCurrentProgram(xml.getIntAttribute("program"));
 }
 
 XmlElement* FilterGraph::createXml(const OscMappingManager& oscManager) const
@@ -494,10 +494,10 @@ XmlElement* FilterGraph::createXml(const OscMappingManager& oscManager) const
 
         XmlElement* e = new XmlElement ("CONNECTION");
 
-        e->setAttribute (L"srcFilter", (int) fc->source.nodeID.uid);
-        e->setAttribute (L"srcChannel", fc->source.channelIndex);
-        e->setAttribute (L"dstFilter", (int) fc->destination.nodeID.uid);
-        e->setAttribute (L"dstChannel", fc->destination.channelIndex);
+        e->setAttribute ("srcFilter", (int) fc->source.nodeID.uid);
+        e->setAttribute ("srcChannel", fc->source.channelIndex);
+        e->setAttribute ("dstFilter", (int) fc->destination.nodeID.uid);
+        e->setAttribute ("dstChannel", fc->destination.channelIndex);
 
         xml->addChildElement (e);
     }
@@ -510,18 +510,18 @@ void FilterGraph::restoreFromXml(const XmlElement& xml,
 {
     clear(false, false, false);
 
-    forEachXmlChildElementWithTagName (xml, e, L"FILTER")
+    forEachXmlChildElementWithTagName (xml, e, "FILTER")
     {
         createNodeFromXml (*e, oscManager);
         changed();
     }
 
-    forEachXmlChildElementWithTagName (xml, e2, L"CONNECTION")
+    forEachXmlChildElementWithTagName (xml, e2, "CONNECTION")
     {
-        addConnection ((uint32) e2->getIntAttribute (L"srcFilter"),
-                       e2->getIntAttribute (L"srcChannel"),
-                       (uint32) e2->getIntAttribute (L"dstFilter"),
-                       e2->getIntAttribute (L"dstChannel"));
+        addConnection ((uint32) e2->getIntAttribute ("srcFilter"),
+                       e2->getIntAttribute ("srcChannel"),
+                       (uint32) e2->getIntAttribute ("dstFilter"),
+                       e2->getIntAttribute ("dstChannel"));
     }
 
     graph.removeIllegalConnections();

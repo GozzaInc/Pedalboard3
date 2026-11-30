@@ -147,7 +147,7 @@ class ApplicationMappingsEditor : public Component,
 																						Vectors::addmappingbuttonover_svgSize));
 				addMapping = new DrawableButton(L"Add Mapping Buttton",
 												DrawableButton::ImageFitted);
-				addMapping->setImages(addImage, addImageOver);
+				addMapping->setImages(addImage.get(), addImageOver.get());
 				addMapping->addListener(this);
 				addAndMakeVisible(addMapping);
 

@@ -76,12 +76,12 @@ PresetBar::PresetBar (PluginComponent *comp)
 	component = comp;
 	proc = component->getNode()->getProcessor();
 
-	saveButton->setImages(saveImage);
+	saveButton->setImages(saveImage.get());
 	saveButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	saveButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 	saveButton->setTooltip(L"Save current preset");
 	saveButton->addListener(this);
-	importButton->setImages(openImage);
+	importButton->setImages(openImage.get());
 	importButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	importButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 	importButton->setTooltip(L"Import preset from .fxp file");

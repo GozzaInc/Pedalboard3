@@ -61,7 +61,7 @@ void ColourScheme::loadPreset(const String& name)
 
 		if(rootXml)
 		{
-			if(rootXml->hasTagName(L"Pedalboard2ColourScheme"))
+			if(rootXml->hasTagName("Pedalboard2ColourScheme"))
 			{
 				forEachXmlChildElement(*rootXml, colour)
 				{
@@ -70,8 +70,8 @@ void ColourScheme::loadPreset(const String& name)
 						String colName;
 						String tempstr;
 
-						colName = colour->getStringAttribute(L"name", L"NoName");
-						tempstr = colour->getStringAttribute(L"value", L"FFFFFFFF");
+						colName = colour->getStringAttribute("name", L"NoName");
+						tempstr = colour->getStringAttribute("value", L"FFFFFFFF");
 						if(colName != L"NoName")
 							colours[colName] = Colour(tempstr.getHexValue32());
 					}
@@ -98,8 +98,8 @@ void ColourScheme::savePreset(const String& name)
 	{
 		XmlElement *colour = new XmlElement(L"Colour");
 
-		colour->setAttribute(L"name", it->first);
-		colour->setAttribute(L"value", it->second.toString());
+		colour->setAttribute("name", it->first);
+		colour->setAttribute("value", it->second.toString());
 
 		rootXml.addChildElement(colour);
 	}
@@ -125,7 +125,7 @@ bool ColourScheme::doesColoursMatchPreset(const String& name)
 
 		if(rootXml)
 		{
-			if(rootXml->hasTagName(L"Pedalboard2ColourScheme"))
+			if(rootXml->hasTagName("Pedalboard2ColourScheme"))
 			{
 				forEachXmlChildElement(*rootXml, colour)
 				{
@@ -134,8 +134,8 @@ bool ColourScheme::doesColoursMatchPreset(const String& name)
 						String colName;
 						String value;
 
-						colName = colour->getStringAttribute(L"name", L"NoName");
-						value = colour->getStringAttribute(L"value", L"FFFFFFFF");
+						colName = colour->getStringAttribute("name", L"NoName");
+						value = colour->getStringAttribute("value", L"FFFFFFFF");
 
 						if(colours[colName] != Colour(value.getHexValue32()))
 						{

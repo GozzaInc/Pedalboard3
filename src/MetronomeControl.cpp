@@ -113,7 +113,7 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
 								  Vectors::playbutton_svgSize);
 	pauseImage = loadSVGFromMemory(Vectors::pausebutton_svg,
 								   Vectors::pausebutton_svgSize);
-	playPauseButton->setImages(playImage);
+	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
 							   ColourScheme::getInstance().colours[L"Button Colour"]);
 	playPauseButton->setColour(DrawableButton::backgroundOnColourId,
@@ -248,9 +248,9 @@ void MetronomeControl::buttonClicked (Button* buttonThatWasClicked)
 	else if(buttonThatWasClicked == playPauseButton)
 	{
 		if(!playing)
-			playPauseButton->setImages(pauseImage);
+			playPauseButton->setImages(pauseImage.get());
 		else
-			playPauseButton->setImages(playImage);
+			playPauseButton->setImages(playImage.get());
 		playing = !playing;
 		processor->setParameter(MetronomeProcessor::Play, 1.0f);
 	}
@@ -311,12 +311,12 @@ void MetronomeControl::changeListenerCallback(ChangeBroadcaster *source)
 
 		if(processor->isPlaying())
 		{
-			playPauseButton->setImages(pauseImage);
+			playPauseButton->setImages(pauseImage.get());
 			playing = true;
 		}
 		else
 		{
-			playPauseButton->setImages(playImage);
+			playPauseButton->setImages(playImage.get());
 			playing = false;
 		}
 
