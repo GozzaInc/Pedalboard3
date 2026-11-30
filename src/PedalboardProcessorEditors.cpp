@@ -244,9 +244,9 @@ void FilePlayerEditor::timerCallback()
 OutputToggleControl::OutputToggleControl(OutputToggleProcessor *proc):
 processor(proc)
 {
-	ScopedPointer<Drawable> im1(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle1_svg,
+	std::unique_ptr<Drawable> im1(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle1_svg,
 																   Vectors::outputtoggle1_svgSize));
-	ScopedPointer<Drawable> im2(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle2_svg,
+	std::unique_ptr<Drawable> im2(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle2_svg,
 																   Vectors::outputtoggle2_svgSize));
 
 	toggleButton = new DrawableButton("toggleButton",
@@ -293,9 +293,9 @@ AudioProcessorEditor(processor),
 parentBounds(windowBounds),
 setPos(false)
 {
-	ScopedPointer<Drawable> im1(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle1_svg,
+	std::unique_ptr<Drawable> im1(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle1_svg,
 																   Vectors::outputtoggle1_svgSize));
-	ScopedPointer<Drawable> im2(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle2_svg,
+	std::unique_ptr<Drawable> im2(JuceHelperStuff::loadSVGFromMemory(Vectors::outputtoggle2_svg,
 																   Vectors::outputtoggle2_svgSize));
 
 	toggleButton = new DrawableButton("toggleButton",

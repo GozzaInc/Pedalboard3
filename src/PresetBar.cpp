@@ -68,9 +68,9 @@ PresetBar::PresetBar (PluginComponent *comp)
 	AudioProcessor *proc;
 
 	Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
-	ScopedPointer<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
+	std::unique_ptr<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
 													    Vectors::savebutton_svgSize));
-	ScopedPointer<Drawable> openImage(loadSVGFromMemory(Vectors::openbutton_svg,
+	std::unique_ptr<Drawable> openImage(loadSVGFromMemory(Vectors::openbutton_svg,
 													    Vectors::openbutton_svgSize));
 
 	component = comp;
@@ -279,7 +279,7 @@ Drawable *PresetBar::loadSVGFromMemory(const void *dataToInitialiseFrom,
 
 	MemoryBlock memBlock(dataToInitialiseFrom, sizeInBytes);
 	XmlDocument doc(memBlock.toString());
-	ScopedPointer<XmlElement> svgData(doc.getDocumentElement());
+	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
 	retval = Drawable::createFromSVG(*svgData);
 

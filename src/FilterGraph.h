@@ -34,7 +34,7 @@
 
 #include "OscMappingManager.h"
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 using juce::uint32;
 
@@ -63,7 +63,7 @@ public:
     int destChannel;
 
     //==============================================================================
-    juce_UseDebuggingNewOperator
+    
 
 private:
     FilterGraph& owner;
@@ -106,7 +106,7 @@ public:
     typedef ReferenceCountedObjectPtr <FilterInGraph> Ptr;
 
     //==============================================================================
-    juce_UseDebuggingNewOperator
+    
 
 private:
     friend class FilterGraphPlayer;
@@ -166,7 +166,7 @@ public:
     int getNumConnections() const throw();
     const AudioProcessorGraph::Connection* getConnection (const int index) const throw();
 
-    const AudioProcessorGraph::Connection* getConnectionBetween (uint32 sourceFilterUID, int sourceFilterChannel,
+    bool getConnectionBetween (uint32 sourceFilterUID, int sourceFilterChannel,
                                                                  uint32 destFilterUID, int destFilterChannel) const throw();
 
     bool canConnect (uint32 sourceFilterUID, int sourceFilterChannel,
@@ -203,7 +203,7 @@ public:
     static const int midiChannelNumber;
 
     //==============================================================================
-    juce_UseDebuggingNewOperator
+    
 
 private:
     //friend class FilterGraphPlayer;
@@ -211,6 +211,7 @@ private:
     //OwnedArray <FilterConnection> connections;
 
     AudioProcessorGraph graph;
+    mutable std::vector<AudioProcessorGraph::Connection> connectionCache;
     AudioProcessorPlayer player;
 
     uint32 lastUID;

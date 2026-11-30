@@ -34,7 +34,7 @@
 
 #include "FilterGraph.h"
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 using juce::uint32;
 
 
@@ -84,11 +84,14 @@ public:
     String getNameOfPluginFromIdentifier(const String& fileOrIdentifier) {return "Internal";}
     bool doesPluginStillExist (const PluginDescription& desc) {return true;}
     StringArray searchPathsForPlugins (const FileSearchPath& directoriesToSearch,
-                                                     bool recursive) {StringArray retval; return retval;}
+                                                     bool recursive, bool) override {StringArray retval; return retval;}
 
-    //==============================================================================
-    juce_UseDebuggingNewOperator
-
+    bool isTrivialToScan() const override { return true; }
+    bool pluginNeedsRescanning(const PluginDescription&) override { return false; }
+    bool requiresUnblockedMessageThreadDuringCreation(const PluginDescription&) const override { return false; }
+protected:
+    void createPluginInstance(const PluginDescription& desc, double, int, PluginCreationCallback callback) override
+    { auto* p = createInstanceFromDescription(desc); callback(std::unique_ptr<AudioPluginInstance>(p), p ? String() : String("Could not create plugin")); }
 private:
     PluginDescription audioInDesc;
     PluginDescription audioOutDesc;

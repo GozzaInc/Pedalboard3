@@ -26,7 +26,7 @@
 
 #include "ColourScheme.h"
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 //[/Headers]
 
@@ -41,7 +41,7 @@
                                                                     //[/Comments]
 */
 class UserPresetWindow  : public Component,
-                          public ButtonListener
+                          public Button::Listener
 {
 public:
     //==========================================================================

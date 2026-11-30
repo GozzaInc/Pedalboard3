@@ -88,15 +88,15 @@ dragY(0)
 	   (pluginName != "Audio Output") &&
 	   (pluginName != "OSC Input"))
 	{
-		ScopedPointer<Drawable> closeUp(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbutton_svg,
+		std::unique_ptr<Drawable> closeUp(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbutton_svg,
 																		   Vectors::closefilterbutton_svgSize));
-		ScopedPointer<Drawable> closeOver(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbuttonover_svg,
+		std::unique_ptr<Drawable> closeOver(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbuttonover_svg,
 																			 Vectors::closefilterbuttonover_svgSize));
-		ScopedPointer<Drawable> closeDown(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbuttondown_svg,
+		std::unique_ptr<Drawable> closeDown(JuceHelperStuff::loadSVGFromMemory(Vectors::closefilterbuttondown_svg,
 																			 Vectors::closefilterbuttondown_svgSize));
-		ScopedPointer<Drawable> bypassOff(JuceHelperStuff::loadSVGFromMemory(Vectors::bypassbuttonoff_svg,
+		std::unique_ptr<Drawable> bypassOff(JuceHelperStuff::loadSVGFromMemory(Vectors::bypassbuttonoff_svg,
 																		     Vectors::bypassbuttonoff_svgSize));
-		ScopedPointer<Drawable> bypassOn(JuceHelperStuff::loadSVGFromMemory(Vectors::bypassbuttonon_svg,
+		std::unique_ptr<Drawable> bypassOn(JuceHelperStuff::loadSVGFromMemory(Vectors::bypassbuttonon_svg,
 																		    Vectors::bypassbuttonon_svgSize));
 
 		//So the audio I/O etc. don't get their titles squeezed by the
@@ -328,7 +328,7 @@ void PluginComponent::labelTextChanged(Label *label)
 
 	pluginName = label->getText();
 
-	parent->updateProcessorName(node->nodeId, pluginName);
+	parent->updateProcessorName(node->nodeID.uid, pluginName);
 
 	//Reset the Component's size/layout.
 	determineSize(true);
@@ -400,7 +400,7 @@ void PluginComponent::openMappingsWindow()
 	MappingsDialog dlg(parent->getMidiManager(),
 					   parent->getOscManager(),
 					   node,
-					   parent->getMappingsForPlugin(node->nodeId),
+					   parent->getMappingsForPlugin(node->nodeID.uid),
 					   parent);
 
 	tempstr << node->getProcessor()->getName() << " Mappings";
@@ -490,13 +490,13 @@ void PluginComponent::determineSize(bool onlyUpdateWidth)
 		y = 35.0f;
 		tempFont.setHeight(12.0f);
 		tempFont.setStyleFlags(Font::plain);
-		for(i=0;i<plugin->getNumInputChannels();++i)
+		for(i=0;i<plugin->getTotalNumInputChannels();++i)
 		{
 			if(!ignorePinNames)
 			{
 				GlyphArrangement *g = new GlyphArrangement;
 
-				g->addLineOfText(tempFont, plugin->getInputChannelName(i), 10.0f, y);
+				g->addLineOfText(tempFont, String(i + 1), 10.0f, y);
 				bounds = g->getBoundingBox(0, -1, true);
 
 				inputText.add(g);
@@ -525,8 +525,8 @@ void PluginComponent::determineSize(bool onlyUpdateWidth)
 
 		//Add input parameter/midi name.
 		if((plugin->acceptsMidi() ||
-		   (plugin->getNumInputChannels() > 0) ||
-		   (plugin->getNumOutputChannels() > 0)) &&
+		   (plugin->getTotalNumInputChannels() > 0) ||
+		   (plugin->getTotalNumOutputChannels() > 0)) &&
 		   ((pluginName != "Audio Input") && (pluginName != "Audio Output")))
 		{
 			//if(!ignorePinNames)
@@ -548,14 +548,14 @@ void PluginComponent::determineSize(bool onlyUpdateWidth)
 
 		//Determine plugin output channel name bounds.
 		y = 35.0f;
-		for(i=0;i<plugin->getNumOutputChannels();++i)
+		for(i=0;i<plugin->getTotalNumOutputChannels();++i)
 		{
 			if(!ignorePinNames)
 			{
 				GlyphArrangement *g = new GlyphArrangement;
 
 				g->addLineOfText(tempFont,
-								 plugin->getOutputChannelName(i),
+								 String(i + 1),
 								 0.0f,//(inputWidth + 20.0f),
 								 y);
 				bounds = g->getBoundingBox(0, -1, true);
@@ -661,10 +661,10 @@ void PluginComponent::createPins()
 	int y;
 	PluginPinComponent *pin;
 	AudioProcessor *plugin = node->getProcessor();
-	const uint32 uid = node->nodeId;
+	const uint32 uid = node->nodeID.uid;
 
 	y = 25;
-	for(i=0;i<plugin->getNumInputChannels();++i)
+	for(i=0;i<plugin->getTotalNumInputChannels();++i)
 	{
 		Point<int> pinPos;
 
@@ -679,8 +679,8 @@ void PluginComponent::createPins()
 	}
 
 	if((plugin->acceptsMidi() ||
-	    (plugin->getNumInputChannels() > 0) ||
-	    (plugin->getNumOutputChannels() > 0)) &&
+	    (plugin->getTotalNumInputChannels() > 0) ||
+	    (plugin->getTotalNumOutputChannels() > 0)) &&
 	   ((pluginName != "Audio Input") && (pluginName != "Audio Output")))
 	{
 		Point<int> pinPos;
@@ -696,7 +696,7 @@ void PluginComponent::createPins()
 	}
 
 	y = 25;
-	for(i=0;i<plugin->getNumOutputChannels();++i)
+	for(i=0;i<plugin->getTotalNumOutputChannels();++i)
 	{
 		Point<int> pinPos;
 

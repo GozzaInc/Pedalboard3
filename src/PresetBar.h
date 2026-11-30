@@ -24,7 +24,7 @@
 
 //[Headers]     -- You can add your own extra header files here --
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 class PluginComponent;
 
@@ -42,7 +42,7 @@ class PluginComponent;
 */
 class PresetBar  : public Component,
                    public Button::Listener,
-                   public ComboBoxListener
+                   public ComboBox::Listener
 {
 public:
     //==========================================================================

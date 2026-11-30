@@ -21,7 +21,7 @@
 #ifndef APPLICATIONMAPPINGSEDITOR_H_
 #define APPLICATIONMAPPINGSEDITOR_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 #include "MidiMappingManager.h"
 #include "MidiCcAlertWindow.h"
 #include "OscMappingManager.h"
@@ -53,7 +53,7 @@ class ApplicationMappingsEditor : public Component,
 	///	So we can reset the mappings to their defaults.
 	void buttonClicked(Button *button);
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	The app's ApplicationCommandManager.
 	ApplicationCommandManager *appManager;
@@ -141,9 +141,9 @@ class ApplicationMappingsEditor : public Component,
 				int i;
 
 				//Setup the addMapping button.
-				ScopedPointer<Drawable> addImage(JuceHelperStuff::loadSVGFromMemory(Vectors::addmappingbutton_svg,
+				std::unique_ptr<Drawable> addImage(JuceHelperStuff::loadSVGFromMemory(Vectors::addmappingbutton_svg,
 																					Vectors::addmappingbutton_svgSize));
-				ScopedPointer<Drawable> addImageOver(JuceHelperStuff::loadSVGFromMemory(Vectors::addmappingbuttonover_svg,
+				std::unique_ptr<Drawable> addImageOver(JuceHelperStuff::loadSVGFromMemory(Vectors::addmappingbuttonover_svg,
 																						Vectors::addmappingbuttonover_svgSize));
 				addMapping = new DrawableButton(L"Add Mapping Buttton",
 												DrawableButton::ImageFitted);

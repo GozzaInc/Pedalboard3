@@ -28,7 +28,7 @@ Drawable *JuceHelperStuff::loadSVGFromMemory(const void *dataToInitialiseFrom,
 
 	MemoryBlock memBlock(dataToInitialiseFrom, sizeInBytes);
 	XmlDocument doc(memBlock.toString());
-	ScopedPointer<XmlElement> svgData(doc.getDocumentElement());
+	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
 	retval = Drawable::createFromSVG(*svgData);
 

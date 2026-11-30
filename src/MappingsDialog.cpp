@@ -239,7 +239,7 @@ void MappingsDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		MidiMapping *mapping = new MidiMapping(midiManager,
 											   pluginField->getFilterGraph(),
-											   pluginNode->nodeId,
+											   pluginNode->nodeID.uid,
 											   0,
 											   0,
 											   false,
@@ -260,7 +260,7 @@ void MappingsDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		OscMapping *mapping = new OscMapping(oscManager,
 											 pluginField->getFilterGraph(),
-											 pluginNode->nodeId,
+											 pluginNode->nodeID.uid,
 											 0,
 											 "",
 											 0);

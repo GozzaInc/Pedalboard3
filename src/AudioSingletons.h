@@ -21,7 +21,7 @@
 #ifndef AUDIOSINGLETONS_H_
 #define AUDIOSINGLETONS_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 //------------------------------------------------------------------------------
 ///	Singleton wrapper for AudioFormatManager.
@@ -36,7 +36,7 @@ class AudioPluginFormatManagerSingleton
 	 */
 	static void killInstance();
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	Constructor.
 	AudioPluginFormatManagerSingleton();
@@ -62,7 +62,7 @@ class AudioFormatManagerSingleton
 	 */
 	static void killInstance();
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	Constructor.
 	AudioFormatManagerSingleton();
@@ -88,7 +88,7 @@ class AudioThumbnailCacheSingleton
 	 */
 	static void killInstance();
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	Constructor.
 	AudioThumbnailCacheSingleton();

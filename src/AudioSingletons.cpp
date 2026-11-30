@@ -49,7 +49,8 @@ AudioPluginFormatManagerSingleton::AudioPluginFormatManagerSingleton():
 instance(0)
 {
 	instance = new AudioPluginFormatManager();
-	instance->addDefaultFormats();
+	instance->addFormat(new juce::VSTPluginFormat());
+	instance->addFormat(new juce::VST3PluginFormat());
 }
 
 //------------------------------------------------------------------------------

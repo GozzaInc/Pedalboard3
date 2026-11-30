@@ -64,7 +64,7 @@ void LevelProcessor::fillInPluginDescription(PluginDescription &description) con
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 2;
 	description.numOutputChannels = 2;
@@ -130,7 +130,7 @@ void LevelProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void LevelProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -284,7 +284,7 @@ void FilePlayerProcessor::fillInPluginDescription(PluginDescription &description
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = "1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 0;
 	description.numOutputChannels = 2;
@@ -475,7 +475,7 @@ void FilePlayerProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void FilePlayerProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -533,7 +533,7 @@ void OutputToggleProcessor::fillInPluginDescription(PluginDescription &descripti
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 1;
 	description.numOutputChannels = 2;
@@ -625,7 +625,7 @@ void OutputToggleProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void OutputToggleProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -679,7 +679,7 @@ void VuMeterProcessor::fillInPluginDescription(PluginDescription &description) c
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 2;
 	description.numOutputChannels = 0;
@@ -742,7 +742,7 @@ void VuMeterProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void VuMeterProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -907,7 +907,7 @@ void RecorderProcessor::fillInPluginDescription(PluginDescription &description) 
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 2;
 	description.numOutputChannels = 0;
@@ -1060,7 +1060,7 @@ void RecorderProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void RecorderProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -1223,7 +1223,7 @@ void MetronomeProcessor::fillInPluginDescription(PluginDescription &description)
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 0;
 	description.numOutputChannels = 1;
@@ -1478,7 +1478,7 @@ void MetronomeProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void MetronomeProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {
@@ -1858,7 +1858,7 @@ void LooperProcessor::fillInPluginDescription(PluginDescription &description) co
 	description.category = L"Pedalboard Processors";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false;
 	description.numInputChannels = 2;
 	description.numOutputChannels = 2;
@@ -2352,7 +2352,7 @@ void LooperProcessor::getStateInformation(MemoryBlock &destData)
 //------------------------------------------------------------------------------
 void LooperProcessor::setStateInformation(const void *data, int sizeInBytes)
 {
-	ScopedPointer<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
+	std::unique_ptr<XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
 
     if (xmlState != 0)
     {

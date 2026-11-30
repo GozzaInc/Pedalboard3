@@ -226,7 +226,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 						  buttonCol);
 	playButton->addListener(this);
 
-	ScopedPointer<Drawable> rtzImage(loadSVGFromMemory(Vectors::rtzbutton_svg,
+	std::unique_ptr<Drawable> rtzImage(loadSVGFromMemory(Vectors::rtzbutton_svg,
 													   Vectors::rtzbutton_svgSize));
 	rtzButton->setImages(rtzImage);
 	rtzButton->setColour(DrawableButton::backgroundColourId,
@@ -244,7 +244,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 
 	//Setup the soundcard.
 	String tempstr;
-	XmlElement* const savedAudioState = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"audioDeviceState");
+	XmlElement* const savedAudioState = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"audioDeviceState").release();
     tempstr = deviceManager.initialise(2, 2, savedAudioState, true);
     if(savedAudioState)
     {
@@ -252,7 +252,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
     }
 
 	//Load the plugin list.
-	XmlElement* const savedPluginList = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"pluginList");
+	XmlElement* const savedPluginList = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"pluginList").release();
     if (savedPluginList != 0)
     {
         pluginList.recreateFromXml(*savedPluginList);
@@ -300,10 +300,10 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 	//Setup midi.
 	{
 		int i;
-		StringArray midiDevices = MidiInput::getDevices();
+		auto midiDevices = MidiInput::getAvailableDevices();
 
 		for(i=0;i<midiDevices.size();++i)
-			deviceManager.addMidiInputCallback(midiDevices[i], &graphPlayer);
+			deviceManager.addMidiInputDeviceCallback(midiDevices[i].identifier, &graphPlayer);
 	}
 
 	//Setup the PluginField.
@@ -373,7 +373,7 @@ MainPanel::~MainPanel()
     //[Destructor_pre]. You can add your own custom destruction code here..
 
 	int i;
-	StringArray midiDevices = MidiInput::getDevices();
+	auto midiDevices = MidiInput::getAvailableDevices();
 
 	//Logger::setCurrentLogger(0);
 
@@ -382,7 +382,7 @@ MainPanel::~MainPanel()
 	//deviceManager.setAudioCallback(0);
 	deviceManager.removeAudioCallback(&graphPlayer);
 	for(i=0;i<midiDevices.size();++i)
-		deviceManager.removeMidiInputCallback(midiDevices[i], &graphPlayer);
+		deviceManager.removeMidiInputDeviceCallback(midiDevices[i].identifier, &graphPlayer);
     graphPlayer.setProcessor(0);
     signalPath.clear(false, false, false);
 
@@ -1002,7 +1002,7 @@ bool MainPanel::perform(const InvocationInfo &info)
 												 true);
 				switchPatch(patchComboBox->getSelectedId()-1, false, true);
 
-				XmlElement* const audioState = deviceManager.createStateXml();
+				XmlElement* const audioState = deviceManager.createStateXml().release();
 				if(audioState)
 				{
 					PropertiesSingleton::getInstance().getUserSettings()->setValue(L"audioDeviceState", audioState);
@@ -1320,7 +1320,7 @@ void MainPanel::changeListenerCallback(ChangeBroadcaster *changedObject)
 	{
 		//Save the plugin list every time it gets changed, so that if we're scanning
 		//and it crashes, we've still saved the previous ones
-		XmlElement* const savedPluginList = pluginList.createXml();
+		XmlElement* const savedPluginList = pluginList.createXml().release();
 
 		if(savedPluginList != 0)
 		{
@@ -1515,7 +1515,7 @@ Result MainPanel::loadDocument (const File& file)
 {
 	int i;
 	XmlDocument doc(file);
-	XmlElement *root = doc.getDocumentElement();
+	XmlElement *root = doc.getDocumentElement().release();
 	//XmlElement *patch;
 
 	if(root)
@@ -1605,9 +1605,9 @@ Result MainPanel::saveDocument (const File& file)
 		main->addChildElement(patches[i]);
 
 	if(PropertiesSingleton::getInstance().getUserSettings()->getBoolValue("pdlAudioSettings"))
-		main->addChildElement(deviceManager.createStateXml());
+		main->addChildElement(deviceManager.createStateXml().release());
 
-	main->writeToFile(file, "");
+	main->writeTo(file);
 
 	//Remove the child "Patch" elements so they don't get deleted.
 	for((i=main->getNumChildElements()-1);i>=0;--i)
@@ -1715,7 +1715,7 @@ Drawable *MainPanel::loadSVGFromMemory(const void *dataToInitialiseFrom,
 
 	MemoryBlock memBlock(dataToInitialiseFrom, sizeInBytes);
 	XmlDocument doc(memBlock.toString());
-	ScopedPointer<XmlElement> svgData(doc.getDocumentElement());
+	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
 	retval = Drawable::createFromSVG(*svgData);
 

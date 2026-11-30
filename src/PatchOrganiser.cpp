@@ -336,7 +336,7 @@ void PatchOrganiser::buttonClicked (Button* buttonThatWasClicked)
 		{
 			File philResult = phil.getResult();
 			XmlDocument doc(philResult);
-			ScopedPointer<XmlElement> root(doc.getDocumentElement());
+			std::unique_ptr<XmlElement> root(doc.getDocumentElement().release());
 
 			if(root)
 			{

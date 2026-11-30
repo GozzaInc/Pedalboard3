@@ -22,7 +22,7 @@
 
 #include "BranchesLAF.h"
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 class MainPanel;
 class TrayIcon;
@@ -56,7 +56,7 @@ class App : public JUCEApplication
 	///	Used to show/hide the tray icon.
 	void showTrayIcon(bool val);
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	Pointer to our main window.
 	DocumentWindow *win;
@@ -92,7 +92,7 @@ class StupidWindow : public DocumentWindow
 	///	Used to handle menus and shortcuts etc.
 	ApplicationCommandManager commandManager;
 	///	Our custom LookAndFeel.
-	ScopedPointer<BranchesLAF> laf;
+	std::unique_ptr<BranchesLAF> laf;
 };
 
 #endif

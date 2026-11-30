@@ -57,7 +57,7 @@ void ColourScheme::loadPreset(const String& name)
 
 	if(presetFile.existsAsFile())
 	{
-		ScopedPointer<XmlElement> rootXml(XmlDocument::parse(presetFile));
+		std::unique_ptr<XmlElement> rootXml(XmlDocument::parse(presetFile));
 
 		if(rootXml)
 		{
@@ -121,7 +121,7 @@ bool ColourScheme::doesColoursMatchPreset(const String& name)
 
 	if(presetFile.existsAsFile())
 	{
-		ScopedPointer<XmlElement> rootXml(XmlDocument::parse(presetFile));
+		std::unique_ptr<XmlElement> rootXml(XmlDocument::parse(presetFile));
 
 		if(rootXml)
 		{

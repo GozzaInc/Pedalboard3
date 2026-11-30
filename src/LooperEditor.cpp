@@ -151,7 +151,7 @@ LooperEditor::LooperEditor (LooperProcessor *proc, AudioThumbnail *thumbnail)
     //[UserPreSize]
 
 	String tempstr;
-	ScopedPointer<Drawable> rtzImage(JuceHelperStuff::loadSVGFromMemory(Vectors::rtzbutton_svg,
+	std::unique_ptr<Drawable> rtzImage(JuceHelperStuff::loadSVGFromMemory(Vectors::rtzbutton_svg,
 																	    Vectors::rtzbutton_svgSize));
 
 	playing = false;

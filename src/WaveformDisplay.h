@@ -20,7 +20,7 @@
 #ifndef WAVEFORMDISPLAY_H_
 #define WAVEFORMDISPLAY_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 //------------------------------------------------------------------------------
 ///	A component that displays a waveform.
@@ -54,7 +54,7 @@ class WaveformDisplay : public Component,
 	///	Sets the background colour.
 	void setBackgroundColour(const Colour& col);
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	The current thumbnail.
     AudioThumbnail *thumbnail;
@@ -90,7 +90,7 @@ class WaveformDisplayLite : public Component,
 	///	Sets the background colour.
 	void setBackgroundColour(const Colour& col);
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	The current thumbnail.
     AudioThumbnail &thumbnail;

@@ -72,11 +72,11 @@ ColourSchemeEditor::ColourSchemeEditor ()
     //[UserPreSize]
 
 	Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
-	ScopedPointer<Drawable> newImage(loadSVGFromMemory(Vectors::newbutton_svg,
+	std::unique_ptr<Drawable> newImage(loadSVGFromMemory(Vectors::newbutton_svg,
 													   Vectors::newbutton_svgSize));
-	ScopedPointer<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
+	std::unique_ptr<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
 													    Vectors::savebutton_svgSize));
-	ScopedPointer<Drawable> deleteImage(loadSVGFromMemory(Vectors::deletebutton_svg,
+	std::unique_ptr<Drawable> deleteImage(loadSVGFromMemory(Vectors::deletebutton_svg,
 													      Vectors::deletebutton_svgSize));
 	
 	newButton->setImages(newImage);
@@ -394,7 +394,7 @@ Drawable *ColourSchemeEditor::loadSVGFromMemory(const void *dataToInitialiseFrom
 
 	MemoryBlock memBlock(dataToInitialiseFrom, sizeInBytes);
 	XmlDocument doc(memBlock.toString());
-	ScopedPointer<XmlElement> svgData(doc.getDocumentElement());
+	std::unique_ptr<XmlElement> svgData(doc.getDocumentElement().release());
 
 	retval = Drawable::createFromSVG(*svgData);
 

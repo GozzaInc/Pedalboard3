@@ -20,7 +20,7 @@
 #ifndef BRANCHESLAF_H_
 #define BRANCHESLAF_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 ///	LookAndFeel class implementing some different buttons.
 class BranchesLAF : public LookAndFeel
@@ -152,7 +152,7 @@ class BranchesLAF : public LookAndFeel
 								  const Path &path,
 								  Image &cachedImage);
 
-	juce_UseDebuggingNewOperator
+	
 };
 
 #endif

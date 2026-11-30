@@ -20,7 +20,7 @@
 #ifndef PLUGINFIELD_H_
 #define PLUGINFIELD_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 #include "MidiMappingManager.h"
 #include "OscMappingManager.h"
 
@@ -77,6 +77,7 @@ class PluginField : public Component,
 
 	///	So plugins get info about the tempo etc.
 	bool getCurrentPosition(CurrentPositionInfo &result);
+    Optional<PositionInfo> getPosition() const override;
 
 	///	Enables/disables the audio input.
 	void enableAudioInput(bool val);
@@ -150,7 +151,7 @@ class PluginField : public Component,
 	///	Clears the 'double-click...' message.
 	void clearDoubleClickMessage();
 
-	juce_UseDebuggingNewOperator
+	
   private:
 	///	Helper method. Clears mappings.
 	void clearMappings();

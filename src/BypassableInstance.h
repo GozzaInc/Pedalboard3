@@ -21,7 +21,7 @@
 #ifndef BYPASSABLEINSTANCE_H_
 #define BYPASSABLEINSTANCE_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 ///	Wrapper class to provide a bypass to AudioPluginInstance.
 class BypassableInstance : public AudioPluginInstance
@@ -57,15 +57,15 @@ class BypassableInstance : public AudioPluginInstance
 	///	Returns the plugin's name.
 	const String getName() const {return plugin->getName();};
 	///	Returns the indexed channel name.
-	const String getInputChannelName(int channelIndex) const {return plugin->getInputChannelName(channelIndex);};
+	const String getInputChannelName(int channelIndex) const {return plugin->getChannelLayoutOfBus(true, 0).getChannelTypeName(plugin->getChannelLayoutOfBus(true, 0).getTypeOfChannel(channelIndex));};
 	///	Returns the indexed channel name.
-	const String getOutputChannelName(int channelIndex) const {return plugin->getOutputChannelName(channelIndex);};
+	const String getOutputChannelName(int channelIndex) const {return plugin->getChannelLayoutOfBus(false, 0).getChannelTypeName(plugin->getChannelLayoutOfBus(false, 0).getTypeOfChannel(channelIndex));};
 	///	Returns true if the channel's a stereo pair.
-	bool isInputChannelStereoPair(int index) const {return plugin->isInputChannelStereoPair(index);};
+	bool isInputChannelStereoPair(int index) const {return plugin->getTotalNumInputChannels() == 2;};
 	///	Returns true if the channel's a stereo pair.
-	bool isOutputChannelStereoPair(int index) const {return plugin->isOutputChannelStereoPair(index);};
+	bool isOutputChannelStereoPair(int index) const {return plugin->getTotalNumOutputChannels() == 2;};
 	///	Returns true if the plugin has no tail.
-	bool silenceInProducesSilenceOut() const {return plugin->silenceInProducesSilenceOut();};
+	bool silenceInProducesSilenceOut() const {return false;};
 	///	Returns the length of the plugin's tail.
 	double getTailLengthSeconds() const {return plugin->getTailLengthSeconds();};
 	///	Returns true if the plugin wants MIDI input.

@@ -171,7 +171,7 @@ OscMappingManager::~OscMappingManager()
 void OscMappingManager::messageReceived(OSC::Message *message)
 {
 	int i;
-	ScopedPointer<MidiMessage> tempMess;
+	std::unique_ptr<MidiMessage> tempMess;
 	String address(message->getAddress().c_str());
 	multimap<String, BypassableInstance *>::iterator it;
 
@@ -456,7 +456,7 @@ void OscInput::fillInPluginDescription(PluginDescription &description) const
 	description.category = L"Internal";
 	description.manufacturerName = L"Niall Moody";
 	description.version = L"1.00";
-	description.uid = description.name.hashCode();
+	description.uniqueId = description.deprecatedUid = description.name.hashCode();
 	description.isInstrument = false; //?
 	description.numInputChannels = 0;
 	description.numOutputChannels = 0;

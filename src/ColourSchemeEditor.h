@@ -23,7 +23,7 @@
 #define __JUCER_HEADER_COLOURSCHEMEEDITOR_COLOURSCHEMEEDITOR_4DDFE783__
 
 //[Headers]     -- You can add your own extra header files here --
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 //[/Headers]
 
 
@@ -41,7 +41,7 @@ class ColourSchemeEditor  : public Component,
                             public Button::Listener,
                             public ChangeListener,
                             public ChangeBroadcaster,
-                            public ComboBoxListener
+                            public ComboBox::Listener
 {
 public:
     //==============================================================================
@@ -77,7 +77,7 @@ public:
 
 
     //==============================================================================
-    juce_UseDebuggingNewOperator
+    
 
 private:
     //[UserVariables]   -- You can add your own custom variables in this section.

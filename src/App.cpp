@@ -20,7 +20,7 @@
 #include "MainPanel.h"
 #include "InternalFilters.h"
 //#include "LADSPAPluginFormat.h"
-#include "NiallsAudioPluginFormat.h"
+
 #include "App.h"
 #include "MainTransport.h"
 #include "MidiMappingManager.h"
@@ -40,7 +40,7 @@ void App::initialise(const String& commandLine)
 	PropertiesFile::Options opts;
 
 	//Initialise our settings file.
-	opts.applicationName = L"Pedalboard2";
+	opts.applicationName = L"Pedalboard2-JUCE8";
 	opts.filenameSuffix = L"Settings";
 	opts.osxLibrarySubFolder = L"Application Support";
 #ifdef __APPLE__
@@ -241,7 +241,7 @@ void StupidWindow::loadKeyMappings()
 
 	if(mappingsFile.existsAsFile())
 	{
-		ScopedPointer<XmlElement> rootXml(XmlDocument::parse(mappingsFile));
+		std::unique_ptr<XmlElement> rootXml(XmlDocument::parse(mappingsFile));
 
 		if(rootXml)
 		{
@@ -286,7 +286,7 @@ void StupidWindow::saveKeyMappings()
 {
 	int i;
 	File mappingsFile = JuceHelperStuff::getAppDataFolder().getChildFile("AppMappings.xml");
-	XmlElement *mappingsXml = commandManager.getKeyMappings()->createXml(false);
+	XmlElement *mappingsXml = commandManager.getKeyMappings()->createXml(false).release();
 	XmlElement rootXml("Pedalboard2AppMappings");
 	XmlElement *midiXml = new XmlElement("MidiMappings");
 	XmlElement *oscXml = new XmlElement("OscMappings");

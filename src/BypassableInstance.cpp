@@ -30,8 +30,8 @@ midiChannel(0)
 {
 	jassert(plugin);
 
-	setPlayConfigDetails(plugin->getNumInputChannels(),
-						 plugin->getNumOutputChannels(),
+	setPlayConfigDetails(plugin->getTotalNumInputChannels(),
+						 plugin->getTotalNumOutputChannels(),
 						 plugin->getSampleRate(),
 						 plugin->getBlockSize());
 }
@@ -48,10 +48,10 @@ void BypassableInstance::prepareToPlay(double sampleRate,
 {
 	int numChannels;
 
-	if(plugin->getNumInputChannels() > plugin->getNumOutputChannels())
-		numChannels = plugin->getNumInputChannels();
+	if(plugin->getTotalNumInputChannels() > plugin->getTotalNumOutputChannels())
+		numChannels = plugin->getTotalNumInputChannels();
 	else
-		numChannels = plugin->getNumOutputChannels();
+		numChannels = plugin->getTotalNumOutputChannels();
 
 	jassert(numChannels > 0);
 
@@ -62,8 +62,8 @@ void BypassableInstance::prepareToPlay(double sampleRate,
 	tempBuffer.setSize(numChannels, (estimatedSamplesPerBlock * 2));
 
 	plugin->setPlayHead(getPlayHead());
-	plugin->setPlayConfigDetails(plugin->getNumInputChannels(),
-								 plugin->getNumOutputChannels(),
+	plugin->setPlayConfigDetails(plugin->getTotalNumInputChannels(),
+								 plugin->getTotalNumOutputChannels(),
 								 sampleRate,
 								 estimatedSamplesPerBlock);
 	plugin->prepareToPlay(sampleRate, estimatedSamplesPerBlock);

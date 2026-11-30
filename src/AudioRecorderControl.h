@@ -23,7 +23,7 @@
 #define __JUCER_HEADER_AUDIORECORDERCONTROL_AUDIORECORDERCONTROL_504296E2__
 
 //[Headers]     -- You can add your own extra header files here --
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 class RecorderProcessor;
 class WaveformDisplayLite;
@@ -43,7 +43,7 @@ class WaveformDisplayLite;
 class AudioRecorderControl  : public Component,
                               public FilenameComponentListener,
                               public ChangeListener,
-                              public ButtonListener
+                              public Button::Listener
 {
 public:
     //==============================================================================
@@ -70,7 +70,7 @@ public:
 
 
     //==============================================================================
-    juce_UseDebuggingNewOperator
+    
 
 private:
     //[UserVariables]   -- You can add your own custom variables in this section.
@@ -79,8 +79,8 @@ private:
 	RecorderProcessor *processor;
 
 	///	The two drawables we use for the playButton.
-	ScopedPointer<Drawable> recordImage;
-	ScopedPointer<Drawable> stopImage;
+	std::unique_ptr<Drawable> recordImage;
+	std::unique_ptr<Drawable> stopImage;
 	///	Whether the recordButton is currently displaying the record icon.
 	bool recording;
 

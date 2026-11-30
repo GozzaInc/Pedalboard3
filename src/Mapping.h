@@ -20,7 +20,7 @@
 #ifndef MAPPING_H_
 #define MAPPING_H_
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 class FilterGraph;
 
@@ -54,7 +54,7 @@ class Mapping
 	///	Sets this mapping's parameter.
 	void setParameter(int val);
 
-	juce_UseDebuggingNewOperator
+	
   protected:
 	///	Called from subclasses to update their parameter.
 	void updateParameter(float val);

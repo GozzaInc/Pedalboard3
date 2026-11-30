@@ -134,7 +134,7 @@ void MappingSlider::handleAsyncUpdate()
     cancelPendingUpdate();
 
     Component::BailOutChecker checker (this);
-    listeners.callChecked (checker, &MappingSliderListener::sliderValueChanged, this);  // (can't use MappingSlider::Listener due to idiotic VC2005 bug)
+    listeners.callChecked (checker, &MappingSlider::Listener::sliderValueChanged, this);  // (can't use MappingSlider::Listener due to idiotic VC2005 bug)
 }
 
 void MappingSlider::sendDragStart()
@@ -142,7 +142,7 @@ void MappingSlider::sendDragStart()
     startedDragging();
 
     Component::BailOutChecker checker (this);
-    listeners.callChecked (checker, &MappingSliderListener::sliderDragStarted, this);
+    listeners.callChecked (checker, &MappingSlider::Listener::sliderDragStarted, this);
 }
 
 void MappingSlider::sendDragEnd()
@@ -152,15 +152,15 @@ void MappingSlider::sendDragEnd()
     sliderBeingDragged = -1;
 
     Component::BailOutChecker checker (this);
-    listeners.callChecked (checker, &MappingSliderListener::sliderDragEnded, this);
+    listeners.callChecked (checker, &MappingSlider::Listener::sliderDragEnded, this);
 }
 
-void MappingSlider::addListener (MappingSliderListener* const listener)
+void MappingSlider::addListener (MappingSlider::Listener* const listener)
 {
     listeners.add (listener);
 }
 
-void MappingSlider::removeListener (MappingSliderListener* const listener)
+void MappingSlider::removeListener (MappingSlider::Listener* const listener)
 {
     listeners.remove (listener);
 }
@@ -1422,11 +1422,11 @@ void MappingSlider::mouseWheelMove (const MouseEvent& e, const MouseWheelDetails
     }
 }
 
-void MappingSliderListener::sliderDragStarted (MappingSlider*)  // (can't write MappingSlider::Listener due to idiotic VC2005 bug)
+void MappingSlider::Listener::sliderDragStarted (MappingSlider*)  // (can't write MappingSlider::Listener due to idiotic VC2005 bug)
 {
 }
 
-void MappingSliderListener::sliderDragEnded (MappingSlider*)
+void MappingSlider::Listener::sliderDragEnded (MappingSlider*)
 {
 }
 
