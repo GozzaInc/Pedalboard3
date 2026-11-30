@@ -1,0 +1,52 @@
+
+name: Build Pedalboard2
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure Windows x64
+        run: >
+          cmake -S . -B build
+          -G "Visual Studio 17 2022"
+          -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Collect executable
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem build -Recurse -File -Filter Pedalboard2.exe |
+            Select-Object -First 1
+
+          if (-not $exe) {
+            throw "Pedalboard2.exe not found"
+          }
+
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item "$($exe.DirectoryName)\*" dist/ -Recurse -Force
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pedalboard2-Windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
