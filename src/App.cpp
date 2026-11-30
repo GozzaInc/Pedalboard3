@@ -40,11 +40,11 @@ void App::initialise(const String& commandLine)
 	PropertiesFile::Options opts;
 
 	//Initialise our settings file.
-	opts.applicationName = L"Pedalboard2-JUCE8";
-	opts.filenameSuffix = L"Settings";
-	opts.osxLibrarySubFolder = L"Application Support";
+	opts.applicationName = "Pedalboard2-JUCE8";
+	opts.filenameSuffix = "Settings";
+	opts.osxLibrarySubFolder = "Application Support";
 #ifdef __APPLE__
-	opts.folderName = L"Pedalboard2";
+	opts.folderName = "Pedalboard2";
 #endif
 	opts.commonToAllUsers = false;
 	opts.ignoreCaseOfKeyNames = false;
@@ -100,7 +100,7 @@ void App::anotherInstanceStarted(const String& commandLine)
 	{
 		MainPanel *pan = dynamic_cast<MainPanel *>(win->getContentComponent());
 
-		if(initialFile.getFileExtension() == L".pdl" && pan)
+		if(initialFile.getFileExtension() == ".pdl" && pan)
 			pan->loadDocument(initialFile);
 	}
 #endif
@@ -123,7 +123,7 @@ void App::showTrayIcon(bool val)
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 StupidWindow::StupidWindow(const String& commandLine, bool startHidden):
-DocumentWindow(L"Pedalboard 2", Colours::black, DocumentWindow::allButtons)
+DocumentWindow("Pedalboard 2", Colours::black, DocumentWindow::allButtons)
 {
 	//Make sure we've loaded all the available plugin formats before we create
 	//the main panel.
@@ -141,9 +141,9 @@ DocumentWindow(L"Pedalboard 2", Colours::black, DocumentWindow::allButtons)
 
 	//Load correct colour scheme.
 	{
-		String scheme = PropertiesSingleton::getInstance().getUserSettings()->getValue(L"colourScheme");
+		String scheme = PropertiesSingleton::getInstance().getUserSettings()->getValue("colourScheme");
 
-		if(scheme != String::empty)
+		if(scheme != String())
 			ColourScheme::getInstance().loadPreset(scheme);
 	}
 
@@ -181,7 +181,7 @@ DocumentWindow(L"Pedalboard 2", Colours::black, DocumentWindow::allButtons)
 
 	if(initialFile.existsAsFile())
 	{
-		if(initialFile.getFileExtension() == L".pdl")
+		if(initialFile.getFileExtension() == ".pdl")
 		{
 			mainPanel->loadDocument(initialFile);
 			mainPanel->setLastDocumentOpened(initialFile);

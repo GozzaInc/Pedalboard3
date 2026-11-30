@@ -112,8 +112,6 @@ class BypassableInstance : public AudioPluginInstance
 	void setCurrentProgramStateInformation(const void *data, int sizeInBytes) {plugin->setCurrentProgramStateInformation(data, sizeInBytes);};
 	///	Fills in the plugin's description.
 	void fillInPluginDescription(PluginDescription &description) const {plugin->fillInPluginDescription(description);};
-	///	Returns platform-specific data about the plugin.
-	void *getPlatformSpecificData() {return plugin->getPlatformSpecificData();};
   private:
 	///	The plugin instance we're wrapping.
 	AudioPluginInstance *plugin;

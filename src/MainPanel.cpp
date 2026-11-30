@@ -117,43 +117,43 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
       tempoEditor (0),
       tapTempoButton (0)
 {
-    addAndMakeVisible (patchLabel = new Label (L"patchLabel",
-                                               L"Patch:"));
+    addAndMakeVisible (patchLabel = new Label ("patchLabel",
+                                               "Patch:"));
     patchLabel->setFont (Font (15.0000f, Font::plain));
     patchLabel->setJustificationType (Justification::centredLeft);
     patchLabel->setEditable (false, false, false);
     patchLabel->setColour (TextEditor::textColourId, Colours::black);
     patchLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
-    addAndMakeVisible (prevPatch = new TextButton (L"prevPatch"));
-    prevPatch->setButtonText (L"-");
+    addAndMakeVisible (prevPatch = new TextButton ("prevPatch"));
+    prevPatch->setButtonText ("-");
     prevPatch->setConnectedEdges (Button::ConnectedOnRight);
     prevPatch->addListener (this);
 
-    addAndMakeVisible (nextPatch = new TextButton (L"nextPatch"));
-    nextPatch->setButtonText (L"+");
+    addAndMakeVisible (nextPatch = new TextButton ("nextPatch"));
+    nextPatch->setButtonText ("+");
     nextPatch->setConnectedEdges (Button::ConnectedOnLeft);
     nextPatch->addListener (this);
 
-    addAndMakeVisible (patchComboBox = new ComboBox (L"patchComboBox"));
+    addAndMakeVisible (patchComboBox = new ComboBox ("patchComboBox"));
     patchComboBox->setEditableText (true);
     patchComboBox->setJustificationType (Justification::centredLeft);
-    patchComboBox->setTextWhenNothingSelected (String::empty);
-    patchComboBox->setTextWhenNoChoicesAvailable (L"(no choices)");
-    patchComboBox->addItem (L"1 - <untitled>", 1);
-    patchComboBox->addItem (L"<new patch>", 2);
+    patchComboBox->setTextWhenNothingSelected (String());
+    patchComboBox->setTextWhenNoChoicesAvailable ("(no choices)");
+    patchComboBox->addItem ("1 - <untitled>", 1);
+    patchComboBox->addItem ("<new patch>", 2);
     patchComboBox->addListener (this);
 
-    addAndMakeVisible (viewport = new Viewport (L"new viewport"));
+    addAndMakeVisible (viewport = new Viewport ("new viewport"));
 
-    addAndMakeVisible (cpuSlider = new Slider (L"cpuSlider"));
+    addAndMakeVisible (cpuSlider = new Slider ("cpuSlider"));
     cpuSlider->setRange (0, 1, 0);
     cpuSlider->setSliderStyle (Slider::LinearBar);
     cpuSlider->setTextBoxStyle (Slider::NoTextBox, true, 80, 20);
     cpuSlider->addListener (this);
 
-    addAndMakeVisible (cpuLabel = new Label (L"cpuLabel",
-                                             L"CPU Usage:"));
+    addAndMakeVisible (cpuLabel = new Label ("cpuLabel",
+                                             "CPU Usage:"));
     cpuLabel->setFont (Font (15.0000f, Font::plain));
     cpuLabel->setJustificationType (Justification::centredLeft);
     cpuLabel->setEditable (false, false, false);
@@ -161,37 +161,37 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
     cpuLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
     addAndMakeVisible (playButton = new DrawableButton ("playButton", DrawableButton::ImageOnButtonBackground));
-    playButton->setName (L"playButton");
+    playButton->setName ("playButton");
 
     addAndMakeVisible (rtzButton = new DrawableButton ("rtzButton", DrawableButton::ImageOnButtonBackground));
-    rtzButton->setName (L"rtzButton");
+    rtzButton->setName ("rtzButton");
 
-    addAndMakeVisible (tempoLabel = new Label (L"tempoLabel",
-                                               L"Tempo:"));
+    addAndMakeVisible (tempoLabel = new Label ("tempoLabel",
+                                               "Tempo:"));
     tempoLabel->setFont (Font (15.0000f, Font::plain));
     tempoLabel->setJustificationType (Justification::centredLeft);
     tempoLabel->setEditable (false, false, false);
     tempoLabel->setColour (TextEditor::textColourId, Colours::black);
     tempoLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
-    addAndMakeVisible (tempoEditor = new TextEditor (L"tempoEditor"));
+    addAndMakeVisible (tempoEditor = new TextEditor ("tempoEditor"));
     tempoEditor->setMultiLine (false);
     tempoEditor->setReturnKeyStartsNewLine (false);
     tempoEditor->setReadOnly (false);
     tempoEditor->setScrollbarsShown (true);
     tempoEditor->setCaretVisible (true);
     tempoEditor->setPopupMenuEnabled (true);
-    tempoEditor->setText (L"120.00");
+    tempoEditor->setText ("120.00");
 
-    addAndMakeVisible (tapTempoButton = new ArrowButton (L"tapTempoButton", 0.0, Colour(0x40000000)));
-    tapTempoButton->setName (L"tapTempoButton");
+    addAndMakeVisible (tapTempoButton = new ArrowButton ("tapTempoButton", 0.0, Colour(0x40000000)));
+    tapTempoButton->setName ("tapTempoButton");
 
 
     //[UserPreSize]
 
 	//Logger::setCurrentLogger(this);
 
-	Colour buttonCol = ColourScheme::getInstance().colours[L"Button Colour"];
+	Colour buttonCol = ColourScheme::getInstance().colours["Button Colour"];
 
 	patches.add(0);
 
@@ -204,15 +204,15 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 
 	lastTempoTicks = 0;
 
-	prevPatch->setTooltip(L"Previous patch");
-	nextPatch->setTooltip(L"Next patch");
-	playButton->setTooltip(L"Play (main transport)");
-	rtzButton->setTooltip(L"Return to zero (main transport)");
-	tapTempoButton->setTooltip(L"Tap tempo");
+	prevPatch->setTooltip("Previous patch");
+	nextPatch->setTooltip("Next patch");
+	playButton->setTooltip("Play (main transport)");
+	rtzButton->setTooltip("Return to zero (main transport)");
+	tapTempoButton->setTooltip("Tap tempo");
 
 	//So the user can't drag the cpu meter.
 	cpuSlider->setInterceptsMouseClicks(false, true);
-	cpuSlider->setColour(Slider::thumbColourId, ColourScheme::getInstance().colours[L"CPU Meter Colour"]);
+	cpuSlider->setColour(Slider::thumbColourId, ColourScheme::getInstance().colours["CPU Meter Colour"]);
 
 	//Setup the DrawableButton images.
 	playImage.reset(loadSVGFromMemory(Vectors::playbutton_svg,
@@ -238,13 +238,13 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 	MainTransport::getInstance()->registerTransport(this);
 
 	tempoEditor->addListener(this);
-	tempoEditor->setInputRestrictions(0, L"0123456789.");
+	tempoEditor->setInputRestrictions(0, "0123456789.");
 
 	tapTempoButton->addListener(this);
 
 	//Setup the soundcard.
 	String tempstr;
-	XmlElement* const savedAudioState = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"audioDeviceState").release();
+	XmlElement* const savedAudioState = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue("audioDeviceState").release();
     tempstr = deviceManager.initialise(2, 2, savedAudioState, true);
     if(savedAudioState)
     {
@@ -252,7 +252,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
     }
 
 	//Load the plugin list.
-	XmlElement* const savedPluginList = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue(L"pluginList").release();
+	XmlElement* const savedPluginList = PropertiesSingleton::getInstance().getUserSettings()->getXmlValue("pluginList").release();
     if (savedPluginList != 0)
     {
         pluginList.recreateFromXml(*savedPluginList);
@@ -291,20 +291,14 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 	}
 	pluginList.addChangeListener(this);
 
-	pluginList.sort(KnownPluginList::sortAlphabetically);
+	pluginList.sort(KnownPluginList::sortAlphabetically, true);
 
 	//Setup the signal path to connect it to the soundcard.
 	graphPlayer.setProcessor(&signalPath.getGraph());
 	deviceManager.addAudioCallback(&graphPlayer);
 
 	//Setup midi.
-	{
-		int i;
-		auto midiDevices = MidiInput::getAvailableDevices();
-
-		for(i=0;i<midiDevices.size();++i)
-			deviceManager.addMidiInputDeviceCallback(midiDevices[i].identifier, &graphPlayer);
-	}
+	deviceManager.addMidiInputDeviceCallback({}, &graphPlayer);
 
 	//Setup the PluginField.
 	PluginField *field = new PluginField(&signalPath,
@@ -360,7 +354,7 @@ MainPanel::MainPanel (ApplicationCommandManager *appManager)
 
 	//To load the default patch.
 	{
-		File defaultPatch = JuceHelperStuff::getAppDataFolder().getChildFile(L"default.pdl");
+		File defaultPatch = JuceHelperStuff::getAppDataFolder().getChildFile("default.pdl");
 
 		if(defaultPatch.existsAsFile())
 			commandManager->invokeDirectly(FileNew, true);
@@ -373,7 +367,6 @@ MainPanel::~MainPanel()
     //[Destructor_pre]. You can add your own custom destruction code here..
 
 	int i;
-	auto midiDevices = MidiInput::getAvailableDevices();
 
 	//Logger::setCurrentLogger(0);
 
@@ -381,8 +374,7 @@ MainPanel::~MainPanel()
 
 	//deviceManager.setAudioCallback(0);
 	deviceManager.removeAudioCallback(&graphPlayer);
-	for(i=0;i<midiDevices.size();++i)
-		deviceManager.removeMidiInputDeviceCallback(midiDevices[i].identifier, &graphPlayer);
+	deviceManager.removeMidiInputDeviceCallback({}, &graphPlayer);
     graphPlayer.setProcessor(0);
     signalPath.clear(false, false, false);
 
@@ -421,7 +413,7 @@ void MainPanel::paint (Graphics& g)
 {
     //[UserPrePaint] Add your own custom painting code here..
 
-	Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
+	Colour tempCol = ColourScheme::getInstance().colours["Button Colour"];
 
 	playButton->setColour(DrawableButton::backgroundColourId,
 						  tempCol);
@@ -438,7 +430,7 @@ void MainPanel::paint (Graphics& g)
 
     //[UserPaint] Add your own custom painting code here..
 
-	g.fillAll(ColourScheme::getInstance().colours[L"Window Background"]);
+	g.fillAll(ColourScheme::getInstance().colours["Window Background"]);
 
     //[/UserPaint]
 }
@@ -591,10 +583,10 @@ StringArray MainPanel::getMenuBarNames()
 {
 	StringArray retval;
 
-	retval.add(L"File");
-	retval.add(L"Edit");
-	retval.add(L"Options");
-	retval.add(L"Help");
+	retval.add("File");
+	retval.add("Edit");
+	retval.add("Options");
+	retval.add("Help");
 
 	return retval;
 }
@@ -605,7 +597,7 @@ PopupMenu MainPanel::getMenuForIndex(int topLevelMenuIndex,
 {
 	PopupMenu retval;
 
-	if(menuName == L"File")
+	if(menuName == "File")
 	{
 		retval.addCommandItem(commandManager, FileNew);
 		retval.addCommandItem(commandManager, FileOpen);
@@ -618,14 +610,14 @@ PopupMenu MainPanel::getMenuForIndex(int topLevelMenuIndex,
 		retval.addSeparator();
 		retval.addCommandItem(commandManager, FileExit);
 	}
-	else if(menuName == L"Edit")
+	else if(menuName == "Edit")
 	{
 		retval.addCommandItem(commandManager, EditDeleteConnection);
 		retval.addSeparator();
 		retval.addCommandItem(commandManager, EditOrganisePatches);
 		retval.addCommandItem(commandManager, EditUserPresetManagement);
 	}
-	else if(menuName == L"Options")
+	else if(menuName == "Options")
 	{
 		retval.addCommandItem(commandManager, OptionsAudio);
 		retval.addCommandItem(commandManager, OptionsPluginList);
@@ -634,7 +626,7 @@ PopupMenu MainPanel::getMenuForIndex(int topLevelMenuIndex,
 		retval.addSeparator();
 		retval.addCommandItem(commandManager, OptionsKeyMappings);
 	}
-	else if(menuName == L"Help")
+	else if(menuName == "Help")
 	{
 		retval.addCommandItem(commandManager, HelpDocumentation);
 		retval.addCommandItem(commandManager, HelpLog);
@@ -691,158 +683,158 @@ void MainPanel::getAllCommands(Array<CommandID> &commands)
 void MainPanel::getCommandInfo(const CommandID commandID,
 							   ApplicationCommandInfo &result)
 {
-	const String fileCategory(L"File");
-	const String editCategory(L"Edit");
-	const String optionsCategory(L"Options");
-	const String helpCategory(L"Help");
-	const String patchCategory(L"Patch");
-	const String transportCategory(L"Main Transport");
+	const String fileCategory("File");
+	const String editCategory("Edit");
+	const String optionsCategory("Options");
+	const String helpCategory("Help");
+	const String patchCategory("Patch");
+	const String transportCategory("Main Transport");
 
 	switch(commandID)
 	{
 		case FileNew:
-			result.setInfo(L"New",
-						   L"Creates a new pedalboard file to work from.",
+			result.setInfo("New",
+						   "Creates a new pedalboard file to work from.",
 						   fileCategory,
 						   0);
 			result.addDefaultKeypress(L'n', ModifierKeys::commandModifier);
 			break;
 		case FileOpen:
-			result.setInfo(L"Open...",
-						   L"Opens an existing pedalboard file from disk.",
+			result.setInfo("Open...",
+						   "Opens an existing pedalboard file from disk.",
 						   fileCategory,
 						   0);
 			result.addDefaultKeypress(L'o', ModifierKeys::commandModifier);
 			break;
 		case FileSave:
-			result.setInfo(L"Save",
-						   L"Saves the current pedalboard file to disk.",
+			result.setInfo("Save",
+						   "Saves the current pedalboard file to disk.",
 						   fileCategory,
 						   0);
 			result.addDefaultKeypress(L's', ModifierKeys::commandModifier);
 			break;
 		case FileSaveAs:
-			result.setInfo(L"Save As...",
-						   L"Saves the current pedalboard file to a new file on disk.",
+			result.setInfo("Save As...",
+						   "Saves the current pedalboard file to a new file on disk.",
 						   fileCategory,
 						   0);
 			result.addDefaultKeypress(L's', ModifierKeys::commandModifier|ModifierKeys::shiftModifier);
 			break;
 		case FileSaveAsDefault:
-			result.setInfo(L"Save As Default",
-						   L"Saves the current pedalboard file as the default file to load.",
+			result.setInfo("Save As Default",
+						   "Saves the current pedalboard file as the default file to load.",
 						   fileCategory,
 						   0);
 			break;
 		case FileResetDefault:
-			result.setInfo(L"Reset Default",
-						   L"Resets the default pedalboard file to its original state.",
+			result.setInfo("Reset Default",
+						   "Resets the default pedalboard file to its original state.",
 						   fileCategory,
 						   0);
 			break;
 		case FileExit:
-			result.setInfo(L"Exit",
-						   L"Quits the program.",
+			result.setInfo("Exit",
+						   "Quits the program.",
 						   fileCategory,
 						   0);
 			break;
 		case EditDeleteConnection:
-			result.setInfo(L"Delete selected connection(s)",
-						   L"Deletes the selected connection(s).",
+			result.setInfo("Delete selected connection(s)",
+						   "Deletes the selected connection(s).",
 						   editCategory,
 						   0);
 			result.addDefaultKeypress(KeyPress::deleteKey, ModifierKeys());
 			result.addDefaultKeypress(KeyPress::backspaceKey, ModifierKeys());
 			break;
 		case EditOrganisePatches:
-			result.setInfo(L"Organise patches",
-						   L"Opens the patch organiser.",
+			result.setInfo("Organise patches",
+						   "Opens the patch organiser.",
 						   editCategory,
 						   0);
 			break;
 		case EditUserPresetManagement:
-			result.setInfo(L"User Preset Management",
-						   L"Opens the user preset managemet window.",
+			result.setInfo("User Preset Management",
+						   "Opens the user preset managemet window.",
 						   editCategory,
 						   0);
 			break;
 		case OptionsPreferences:
-			result.setInfo(L"Misc Settings",
-						   L"Displays miscellaneous settings.",
+			result.setInfo("Misc Settings",
+						   "Displays miscellaneous settings.",
 						   optionsCategory,
 						   0);
 			break;
 		case OptionsAudio:
-			result.setInfo(L"Audio Settings",
-						   L"Displays soundcard settings.",
+			result.setInfo("Audio Settings",
+						   "Displays soundcard settings.",
 						   optionsCategory,
 						   0);
 			break;
 		case OptionsPluginList:
-			result.setInfo(L"Plugin List",
-						   L"Options to scan and remove plugins.",
+			result.setInfo("Plugin List",
+						   "Options to scan and remove plugins.",
 						   optionsCategory,
 						   0);
 			break;
 		case OptionsColourSchemes:
-			result.setInfo(L"Colour Schemes",
-						   L"Load and edit alternate colour schemes.",
+			result.setInfo("Colour Schemes",
+						   "Load and edit alternate colour schemes.",
 						   optionsCategory,
 						   0);
 			break;
 		case OptionsKeyMappings:
-			result.setInfo(L"Application Mappings",
-						   L"Change the application mappings.",
+			result.setInfo("Application Mappings",
+						   "Change the application mappings.",
 						   optionsCategory,
 						   0);
 			break;
 		case HelpDocumentation:
-			result.setInfo(L"Documentation",
-						   L"Loads the documentation in your default browser.",
+			result.setInfo("Documentation",
+						   "Loads the documentation in your default browser.",
 						   helpCategory,
 						   0);
 			result.addDefaultKeypress(KeyPress::F1Key, ModifierKeys());
 			break;
 		case HelpLog:
-			result.setInfo(L"Event Log",
-						   L"Displays an event log for the program.",
+			result.setInfo("Event Log",
+						   "Displays an event log for the program.",
 						   helpCategory,
 						   0);
 			break;
 		case HelpAbout:
-			result.setInfo(L"About",
-						   L"Shows some details about the program.",
+			result.setInfo("About",
+						   "Shows some details about the program.",
 						   helpCategory,
 						   0);
 			break;
 		case PatchNextPatch:
-			result.setInfo(L"Next Patch",
-						   L"Switches to the next patch.",
+			result.setInfo("Next Patch",
+						   "Switches to the next patch.",
 						   patchCategory,
 						   0);
 			break;
 		case PatchPrevPatch:
-			result.setInfo(L"Previous Patch",
-						   L"Switches to the previous patch.",
+			result.setInfo("Previous Patch",
+						   "Switches to the previous patch.",
 						   patchCategory,
 						   0);
 			break;
 		case TransportPlay:
-			result.setInfo(L"Play/Pause",
-						   L"Plays/pauses the main transport.",
+			result.setInfo("Play/Pause",
+						   "Plays/pauses the main transport.",
 						   transportCategory,
 						   0);
 			result.addDefaultKeypress(KeyPress::spaceKey, ModifierKeys());
 			break;
 		case TransportRtz:
-			result.setInfo(L"Return to Zero",
-						   L"Returns the main transport to the zero position.",
+			result.setInfo("Return to Zero",
+						   "Returns the main transport to the zero position.",
 						   transportCategory,
 						   0);
 			break;
 		case TransportTapTempo:
-			result.setInfo(L"Tap Tempo",
-						   L"Used to set the tempo by 'tapping'.",
+			result.setInfo("Tap Tempo",
+						   "Used to set the tempo by 'tapping'.",
 						   transportCategory,
 						   0);
 			break;
@@ -859,7 +851,7 @@ bool MainPanel::perform(const InvocationInfo &info)
 	{
 		case FileNew:
 			{
-				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile(L"default.pdl");
+				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile("default.pdl");
 
 				//Delete all the patches.
 				for(i=0;i<patches.size();++i)
@@ -904,14 +896,14 @@ bool MainPanel::perform(const InvocationInfo &info)
 			break;
 		case FileSaveAsDefault:
 			{
-				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile(L"default.pdl");
+				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile("default.pdl");
 
 				saveDocument(defaultFile);
 			}
 			break;
 		case FileResetDefault:
 			{
-				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile(L"default.pdl");
+				File defaultFile = JuceHelperStuff::getAppDataFolder().getChildFile("default.pdl");
 
 				if(defaultFile.existsAsFile())
 					defaultFile.deleteFile();
@@ -940,10 +932,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				patchOrganiser.setSize(400, 300);
 
-				JuceHelperStuff::showModalDialog(L"Patch Organiser",
+				JuceHelperStuff::showModalDialog("Patch Organiser",
 												 &patchOrganiser,
 												 0,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 true,
 												 true);
 			}
@@ -955,10 +947,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				win.setSize(400, 300);
 
-				JuceHelperStuff::showModalDialog(L"User Preset Management",
+				JuceHelperStuff::showModalDialog("User Preset Management",
 												 &win,
 												 0,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 true,
 												 true);
 			}
@@ -971,10 +963,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				dlg.setSize(560, 500);
 
-				JuceHelperStuff::showModalDialog(L"Misc Settings",
+				JuceHelperStuff::showModalDialog("Misc Settings",
 												 &dlg,
 												 0,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 true,
 												 true);
 			}
@@ -994,10 +986,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				savePatch();
 
-				JuceHelperStuff::showModalDialog(L"Audio Settings",
+				JuceHelperStuff::showModalDialog("Audio Settings",
 												 &win,
 												 0,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 true,
 												 true);
 				switchPatch(patchComboBox->getSelectedId()-1, false, true);
@@ -1005,7 +997,7 @@ bool MainPanel::perform(const InvocationInfo &info)
 				XmlElement* const audioState = deviceManager.createStateXml().release();
 				if(audioState)
 				{
-					PropertiesSingleton::getInstance().getUserSettings()->setValue(L"audioDeviceState", audioState);
+					PropertiesSingleton::getInstance().getUserSettings()->setValue("audioDeviceState", audioState);
 					delete audioState;
 				}
 			}
@@ -1024,10 +1016,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 				dlg->setSize(500, 375);
 				dlg->addChangeListener(this);
 
-				JuceHelperStuff::showNonModalDialog(L"Colour Schemes",
+				JuceHelperStuff::showNonModalDialog("Colour Schemes",
 													dlg,
 													0,
-													ColourScheme::getInstance().colours[L"Window Background"],
+													ColourScheme::getInstance().colours["Window Background"],
 													true,
 													true);
 			}
@@ -1043,7 +1035,7 @@ bool MainPanel::perform(const InvocationInfo &info)
 				JuceHelperStuff::showModalDialog("Application Mappings",
 												 &editor,
 												 this,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 false,
 												 true);
 			}
@@ -1054,10 +1046,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				dlg.setSize(400, 250);
 
-				JuceHelperStuff::showModalDialog(L"About",
+				JuceHelperStuff::showModalDialog("About",
 												 &dlg,
 												 0,
-												 ColourScheme::getInstance().colours[L"Window Background"],
+												 ColourScheme::getInstance().colours["Window Background"],
 												 true,
 												 true);
 			}
@@ -1093,10 +1085,10 @@ bool MainPanel::perform(const InvocationInfo &info)
 
 				dlg->setSize(600, 400);
 
-				JuceHelperStuff::showNonModalDialog(L"Event Log",
+				JuceHelperStuff::showNonModalDialog("Event Log",
 													dlg,
 													0,
-													ColourScheme::getInstance().colours[L"Window Background"],
+													ColourScheme::getInstance().colours["Window Background"],
 													true,
 													true,
 													false,
@@ -1227,7 +1219,7 @@ void MainPanel::switchPatch(int newPatch, bool savePrev, bool reloadPatch)
 
 				patches.set(currentPatch, patch);
 
-				tempoEditor->setText(L"120.00");
+				tempoEditor->setText("120.00");
 			}
 			lastTempoTicks = 0;
 		}
@@ -1240,7 +1232,7 @@ void MainPanel::timerCallback(int timerId)
 	switch(timerId)
 	{
 		case CpuTimer:
-			cpuSlider->setColour(Slider::thumbColourId, ColourScheme::getInstance().colours[L"CPU Meter Colour"]);
+			cpuSlider->setColour(Slider::thumbColourId, ColourScheme::getInstance().colours["CPU Meter Colour"]);
 			cpuSlider->setValue(deviceManager.getCpuUsage());
 
 			/*if(programChangePatch != currentPatch)
@@ -1324,7 +1316,7 @@ void MainPanel::changeListenerCallback(ChangeBroadcaster *changedObject)
 
 		if(savedPluginList != 0)
 		{
-			PropertiesSingleton::getInstance().getUserSettings()->setValue(L"pluginList", savedPluginList);
+			PropertiesSingleton::getInstance().getUserSettings()->setValue("pluginList", savedPluginList);
 
 			delete savedPluginList;
 
@@ -1366,7 +1358,7 @@ bool MainPanel::isInterestedInFileDrag(const StringArray& files)
 
 	for(i=0;i<files.size();++i)
 	{
-		if(files[i].endsWith(L".pdl"))
+		if(files[i].endsWith(".pdl"))
 		{
 			retval = true;
 			break;
@@ -1383,7 +1375,7 @@ void MainPanel::filesDropped(const StringArray& files, int x, int y)
 
 	for(i=0;i<files.size();++i)
 	{
-		if(files[i].endsWith(L".pdl"))
+		if(files[i].endsWith(".pdl"))
 		{
 			File phil(files[i]);
 
@@ -1393,9 +1385,9 @@ void MainPanel::filesDropped(const StringArray& files, int x, int y)
 			{
 				String tempstr;
 
-				tempstr << L"Could not locate file: " << files[i];
+				tempstr << "Could not locate file: " << files[i];
 				AlertWindow::showMessageBox(AlertWindow::WarningIcon,
-											L"File error",
+											"File error",
 											tempstr);
 			}
 		}
@@ -1577,7 +1569,7 @@ Result MainPanel::loadDocument (const File& file)
 			//Fill out patchComboBox.
 			for(i=0;i<patches.size();++i)
 				patchComboBox->addItem(patches[i]->getStringAttribute("name"), i+1);
-			patchComboBox->addItem(L"<new patch>", patches.size()+1);
+			patchComboBox->addItem("<new patch>", patches.size()+1);
 			patchComboBox->setSelectedId(1, true);
 		}
 	}

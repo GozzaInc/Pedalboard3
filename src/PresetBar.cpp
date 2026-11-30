@@ -41,33 +41,33 @@ PresetBar::PresetBar (PluginComponent *comp)
       importButton (0),
       saveButton (0)
 {
-    addAndMakeVisible (presetsComboBox = new ComboBox (L"presetsComboBox"));
+    addAndMakeVisible (presetsComboBox = new ComboBox ("presetsComboBox"));
     presetsComboBox->setEditableText (true);
     presetsComboBox->setJustificationType (Justification::centredLeft);
-    presetsComboBox->setTextWhenNothingSelected (String::empty);
-    presetsComboBox->setTextWhenNoChoicesAvailable (L"(no choices)");
+    presetsComboBox->setTextWhenNothingSelected (String());
+    presetsComboBox->setTextWhenNoChoicesAvailable ("(no choices)");
     presetsComboBox->addListener (this);
 
-    addAndMakeVisible (presetsLabel = new Label (L"presetsLabel",
-                                                 L"Presets:"));
+    addAndMakeVisible (presetsLabel = new Label ("presetsLabel",
+                                                 "Presets:"));
     presetsLabel->setFont (Font (15.0000f, Font::plain));
     presetsLabel->setJustificationType (Justification::centredLeft);
     presetsLabel->setEditable (false, false, false);
     presetsLabel->setColour (TextEditor::textColourId, Colours::black);
     presetsLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
-    addAndMakeVisible (importButton = new DrawableButton (L"importButton", DrawableButton::ImageOnButtonBackground));
-    importButton->setName (L"importButton");
+    addAndMakeVisible (importButton = new DrawableButton ("importButton", DrawableButton::ImageOnButtonBackground));
+    importButton->setName ("importButton");
 
-    addAndMakeVisible (saveButton = new DrawableButton (L"saveButton", DrawableButton::ImageOnButtonBackground));
-    saveButton->setName (L"saveButton");
+    addAndMakeVisible (saveButton = new DrawableButton ("saveButton", DrawableButton::ImageOnButtonBackground));
+    saveButton->setName ("saveButton");
 
 
     //[UserPreSize]
 
 	AudioProcessor *proc;
 
-	Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
+	Colour tempCol = ColourScheme::getInstance().colours["Button Colour"];
 	std::unique_ptr<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
 													    Vectors::savebutton_svgSize));
 	std::unique_ptr<Drawable> openImage(loadSVGFromMemory(Vectors::openbutton_svg,
@@ -79,12 +79,12 @@ PresetBar::PresetBar (PluginComponent *comp)
 	saveButton->setImages(saveImage.get());
 	saveButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	saveButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
-	saveButton->setTooltip(L"Save current preset");
+	saveButton->setTooltip("Save current preset");
 	saveButton->addListener(this);
 	importButton->setImages(openImage.get());
 	importButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	importButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
-	importButton->setTooltip(L"Import preset from .fxp file");
+	importButton->setTooltip("Import preset from .fxp file");
 	importButton->addListener(this);
 
 	fillOutComboBox();
@@ -215,9 +215,9 @@ void PresetBar::buttonClicked(Button *button)
 {
 	if(button == importButton)
 	{
-		FileChooser dlg(L"Select an .fxp file to import...",
-						File::nonexistent,
-						L"*.fxp");
+		FileChooser dlg("Select an .fxp file to import...",
+						File(),
+						"*.fxp");
 
 		if(dlg.browseForFileToOpen())
 		{
@@ -259,8 +259,8 @@ void PresetBar::fillOutComboBox()
 	for(i=0;i<proc->getNumPrograms();++i,++j)
 	{
 		String tempstr = proc->getProgramName(i);
-		if(tempstr == String::empty)
-			tempstr = L" ";
+		if(tempstr == String())
+			tempstr = " ";
 		presetsComboBox->addItem(tempstr, j);
 	}
 

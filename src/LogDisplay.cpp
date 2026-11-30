@@ -40,36 +40,36 @@ LogDisplay::LogDisplay ()
       pedalboardButton (0),
       filterLabel (0)
 {
-    addAndMakeVisible (logEditor = new TextEditor (L"logEditor"));
+    addAndMakeVisible (logEditor = new TextEditor ("logEditor"));
     logEditor->setMultiLine (true);
     logEditor->setReturnKeyStartsNewLine (true);
     logEditor->setReadOnly (true);
     logEditor->setScrollbarsShown (true);
     logEditor->setCaretVisible (false);
     logEditor->setPopupMenuEnabled (true);
-    logEditor->setText (String::empty);
+    logEditor->setText (String());
 
-    addAndMakeVisible (startStopButton = new TextButton (L"startStopButton"));
-    startStopButton->setButtonText (L"Start Logging");
+    addAndMakeVisible (startStopButton = new TextButton ("startStopButton"));
+    startStopButton->setButtonText ("Start Logging");
     startStopButton->addListener (this);
 
-    addAndMakeVisible (midiButton = new ToggleButton (L"midiButton"));
-    midiButton->setButtonText (L"MIDI");
+    addAndMakeVisible (midiButton = new ToggleButton ("midiButton"));
+    midiButton->setButtonText ("MIDI");
     midiButton->addListener (this);
     midiButton->setToggleState (true, false);
 
-    addAndMakeVisible (oscButton = new ToggleButton (L"oscButton"));
-    oscButton->setButtonText (L"OSC");
+    addAndMakeVisible (oscButton = new ToggleButton ("oscButton"));
+    oscButton->setButtonText ("OSC");
     oscButton->addListener (this);
     oscButton->setToggleState (true, false);
 
-    addAndMakeVisible (pedalboardButton = new ToggleButton (L"pedalboardButton"));
-    pedalboardButton->setButtonText (L"Pedalboard");
+    addAndMakeVisible (pedalboardButton = new ToggleButton ("pedalboardButton"));
+    pedalboardButton->setButtonText ("Pedalboard");
     pedalboardButton->addListener (this);
     pedalboardButton->setToggleState (true, false);
 
-    addAndMakeVisible (filterLabel = new Label (L"filterLabel",
-                                                L"Filter:"));
+    addAndMakeVisible (filterLabel = new Label ("filterLabel",
+                                                "Filter:"));
     filterLabel->setFont (Font (15.0000f, Font::plain));
     filterLabel->setJustificationType (Justification::centredLeft);
     filterLabel->setEditable (false, false, false);

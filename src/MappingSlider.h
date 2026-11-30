@@ -37,7 +37,7 @@ public:
         When created, you'll need to set up the slider's style and range with setMappingSliderStyle(),
         setRange(), etc.
     */
-    explicit MappingSlider (const String& componentName = String::empty);
+    explicit MappingSlider (const String& componentName = String());
 
     /** Destructor. */
     ~MappingSlider();
@@ -857,8 +857,7 @@ private:
 
     class PopupDisplayComponent;
     friend class PopupDisplayComponent;
-    friend class ScopedPointer <PopupDisplayComponent>;
-    ScopedPointer <PopupDisplayComponent> popupDisplay;
+    std::unique_ptr<PopupDisplayComponent> popupDisplay;
     Component* parentForPopupDisplay;
 
     float getLinearMappingSliderPos (double value);

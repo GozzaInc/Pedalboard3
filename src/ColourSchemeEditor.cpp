@@ -47,31 +47,31 @@ ColourSchemeEditor::ColourSchemeEditor ()
       newButton (0)
 {
     addAndMakeVisible (colourEditor = new ColourSelector (ColourSelector::showAlphaChannel|ColourSelector::showColourAtTop|ColourSelector::showSliders|ColourSelector::showColourspace, 0));
-    colourEditor->setName (L"colourEditor");
+    colourEditor->setName ("colourEditor");
 
-    addAndMakeVisible (colourSelector = new ListBox (L"colourSelector", this));
-    colourSelector->setName (L"colourSelector");
+    addAndMakeVisible (colourSelector = new ListBox ("colourSelector", this));
+    colourSelector->setName ("colourSelector");
 
-    addAndMakeVisible (presetSelector = new ComboBox (L"presetSelector"));
+    addAndMakeVisible (presetSelector = new ComboBox ("presetSelector"));
     presetSelector->setEditableText (true);
     presetSelector->setJustificationType (Justification::centredLeft);
-    presetSelector->setTextWhenNothingSelected (String::empty);
-    presetSelector->setTextWhenNoChoicesAvailable (L"(no choices)");
+    presetSelector->setTextWhenNothingSelected (String());
+    presetSelector->setTextWhenNoChoicesAvailable ("(no choices)");
     presetSelector->addListener (this);
 
-    addAndMakeVisible (deleteButton = new DrawableButton (L"deleteButton", DrawableButton::ImageOnButtonBackground));
-    deleteButton->setName (L"deleteButton");
+    addAndMakeVisible (deleteButton = new DrawableButton ("deleteButton", DrawableButton::ImageOnButtonBackground));
+    deleteButton->setName ("deleteButton");
 
-    addAndMakeVisible (saveButton = new DrawableButton (L"saveButton", DrawableButton::ImageOnButtonBackground));
-    saveButton->setName (L"saveButton");
+    addAndMakeVisible (saveButton = new DrawableButton ("saveButton", DrawableButton::ImageOnButtonBackground));
+    saveButton->setName ("saveButton");
 
-    addAndMakeVisible (newButton = new DrawableButton (L"newButton", DrawableButton::ImageOnButtonBackground));
-    newButton->setName (L"newButton");
+    addAndMakeVisible (newButton = new DrawableButton ("newButton", DrawableButton::ImageOnButtonBackground));
+    newButton->setName ("newButton");
 
 
     //[UserPreSize]
 
-	Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
+	Colour tempCol = ColourScheme::getInstance().colours["Button Colour"];
 	std::unique_ptr<Drawable> newImage(loadSVGFromMemory(Vectors::newbutton_svg,
 													   Vectors::newbutton_svgSize));
 	std::unique_ptr<Drawable> saveImage(loadSVGFromMemory(Vectors::savebutton_svg,
@@ -82,15 +82,15 @@ ColourSchemeEditor::ColourSchemeEditor ()
 	newButton->setImages(newImage.get());
 	newButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	newButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
-	newButton->setTooltip(L"New colour scheme");
+	newButton->setTooltip("New colour scheme");
 	saveButton->setImages(saveImage.get());
 	saveButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	saveButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
-	saveButton->setTooltip(L"Save current colour scheme");
+	saveButton->setTooltip("Save current colour scheme");
 	deleteButton->setImages(deleteImage.get());
 	deleteButton->setColour(DrawableButton::backgroundColourId, tempCol);
 	deleteButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
-	deleteButton->setTooltip(L"Delete selected colour scheme");
+	deleteButton->setTooltip("Delete selected colour scheme");
 
 	colourEditor->setColour(ColourSelector::backgroundColourId, tempCol);
 
@@ -107,7 +107,7 @@ ColourSchemeEditor::ColourSchemeEditor ()
 	Array<File> presets;
 	File settingsDir = JuceHelperStuff::getAppDataFolder();
 
-	settingsDir.findChildFiles(presets, File::findFiles, false, L"*.colourscheme");
+	settingsDir.findChildFiles(presets, File::findFiles, false, "*.colourscheme");
 	for(i=0;i<presets.size();++i)
 	{
 		String tempstr = presets[i].getFileNameWithoutExtension();
@@ -138,17 +138,17 @@ ColourSchemeEditor::~ColourSchemeEditor()
 	if(!ColourScheme::getInstance().doesColoursMatchPreset(presetSelector->getText()))
 	{
 		if(AlertWindow::showOkCancelBox(AlertWindow::WarningIcon,
-										L"Colour scheme not saved",
-										L"Save current scheme?",
-										L"Yes",
-										L"No"))
+										"Colour scheme not saved",
+										"Save current scheme?",
+										"Yes",
+										"No"))
 		{
 			ColourScheme::getInstance().savePreset(presetSelector->getText());
 		}
 	}
 
 	//Save the selected preset to the properties file.
-	PropertiesSingleton::getInstance().getUserSettings()->setValue(L"colourScheme",
+	PropertiesSingleton::getInstance().getUserSettings()->setValue("colourScheme",
 																   presetSelector->getText());
 
     //[/Destructor_pre]
@@ -175,7 +175,7 @@ void ColourSchemeEditor::paint (Graphics& g)
 
     //[UserPaint] Add your own custom painting code here..
 
-	g.fillAll(ColourScheme::getInstance().colours[L"Window Background"]);
+	g.fillAll(ColourScheme::getInstance().colours["Window Background"]);
 
     //[/UserPaint]
 }
@@ -250,7 +250,7 @@ void ColourSchemeEditor::paintListBoxItem(int rowNumber,
 	map<String, Colour>::iterator it;
 	map<String, Colour>& colours = ColourScheme::getInstance().colours;
 
-	g.fillAll(colours[L"Dialog Inner Background"]);
+	g.fillAll(colours["Dialog Inner Background"]);
 
 	for(it=colours.begin();it!=colours.end();++it,++i)
 	{
@@ -259,10 +259,10 @@ void ColourSchemeEditor::paintListBoxItem(int rowNumber,
 			//Colour in the background.
 			if(rowIsSelected)
 			{
-				ColourGradient basil(colours[L"List Selected Colour"].brighter(0.4f),
+				ColourGradient basil(colours["List Selected Colour"].brighter(0.4f),
 									 0.0f,
 									 0.0f,
-									 colours[L"List Selected Colour"].darker(0.125f),
+									 colours["List Selected Colour"].darker(0.125f),
 									 0.0f,
 									 (float)height,
 									 false);
@@ -271,7 +271,7 @@ void ColourSchemeEditor::paintListBoxItem(int rowNumber,
 
 				g.fillAll();
 
-				g.setColour(colours[L"List Selected Colour"].contrasting());
+				g.setColour(colours["List Selected Colour"].contrasting());
 			}
 			else
 			{
@@ -310,7 +310,7 @@ void ColourSchemeEditor::buttonClicked(Button *button)
 {
 	if(button == newButton)
 	{
-		presetSelector->addItem(L"New Colour Scheme", presetSelector->getNumItems()+1);
+		presetSelector->addItem("New Colour Scheme", presetSelector->getNumItems()+1);
 		presetSelector->setSelectedId(presetSelector->getNumItems());
 	}
 	else if(button == saveButton)
@@ -328,7 +328,7 @@ void ColourSchemeEditor::buttonClicked(Button *button)
 			String presetName = presetSelector->getText();
 			File settingsDir = JuceHelperStuff::getAppDataFolder();
 
-			tempstr << presetName << L".colourscheme";
+			tempstr << presetName << ".colourscheme";
 			tempFile = settingsDir.getChildFile(tempstr);
 			tempFile.deleteFile();
 
@@ -364,7 +364,7 @@ void ColourSchemeEditor::changeListenerCallback(ChangeBroadcaster *source)
 		{
 			if(i == row)
 			{
-				Colour tempCol = ColourScheme::getInstance().colours[L"Button Colour"];
+				Colour tempCol = ColourScheme::getInstance().colours["Button Colour"];
 
 				it->second = colourEditor->getCurrentColour();
 				colourSelector->updateContent();
@@ -375,7 +375,7 @@ void ColourSchemeEditor::changeListenerCallback(ChangeBroadcaster *source)
 				deleteButton->setColour(DrawableButton::backgroundColourId, tempCol);
 				deleteButton->setColour(DrawableButton::backgroundOnColourId, tempCol);
 				colourEditor->setColour(ColourSelector::backgroundColourId,
-										ColourScheme::getInstance().colours[L"Window Background"]);
+										ColourScheme::getInstance().colours["Window Background"]);
 				repaint();
 				sendChangeMessage();
 

@@ -138,11 +138,11 @@ PluginField::~PluginField()
 //------------------------------------------------------------------------------
 void PluginField::paint(Graphics& g)
 {
-	g.fillAll(ColourScheme::getInstance().colours[L"Field Background"]);
+	g.fillAll(ColourScheme::getInstance().colours["Field Background"]);
 
 	if(displayDoubleClickMessage)
 	{
-		g.setColour(ColourScheme::getInstance().colours[L"Text Colour"].withAlpha(0.5f));
+		g.setColour(ColourScheme::getInstance().colours["Text Colour"].withAlpha(0.5f));
 		g.drawText("<double-click to add processor>",
 				   400,
 				   230,
@@ -392,7 +392,7 @@ void PluginField::enableAudioInput(bool val)
 		for(i=(signalPath->getNumFilters()-1);i>=0;--i)
 		{
 			if(signalPath->getNode(i)->getProcessor()->getName() == "Audio Input")
-				deleteFilter(signalPath->getNode(i));
+				deleteFilter(signalPath->getNode(i).get());
 		}
 
 		//Delete the associated "Audio Input" PluginComponent(s).
@@ -452,7 +452,7 @@ void PluginField::enableMidiInput(bool val)
 			{
 				if(signalPath->getNode(i)->getProcessor()->getName() == "Midi Input")
 				{
-					tempNode = signalPath->getNode(i);
+					tempNode = signalPath->getNode(i).get();
 					deleteFilter(tempNode);
 				}
 			}
@@ -475,7 +475,7 @@ void PluginField::enableMidiInput(bool val)
 			for(i=(signalPath->getNumFilters()-1);i>=0;--i)
 			{
 				if(signalPath->getNode(i)->getProcessor()->getName() == "Midi Interceptor")
-					deleteFilter(signalPath->getNode(i));
+					deleteFilter(signalPath->getNode(i).get());
 			}
 		}
 	}
@@ -553,7 +553,7 @@ void PluginField::enableOscInput(bool val)
 		{
 			if(signalPath->getNode(i)->getProcessor()->getName() == "OSC Input")
 			{
-				tempNode = signalPath->getNode(i);
+				tempNode = signalPath->getNode(i).get();
 				deleteFilter(tempNode);
 			}
 		}
@@ -604,7 +604,7 @@ void PluginField::addFilter(int index, bool broadcastChangeMessage)
 
 	if(index < signalPath->getNumFilters())
 	{
-		node = signalPath->getNode(index);
+		node = signalPath->getNode(index).get();
 
 		if(node->getProcessor()->getName() != "Midi Interceptor")
 		{
@@ -908,7 +908,7 @@ void PluginField::enableMidiForNode(AudioProcessorGraph::Node *node, bool val)
 	//Find the Midi Input node.
 	for(i=0;i<signalPath->getNumFilters();++i)
 	{
-		midiInput = signalPath->getNode(i);
+		midiInput = signalPath->getNode(i).get();
 
 		if(midiInput->getProcessor()->getName() == "Midi Input")
 			break;
@@ -954,7 +954,7 @@ bool PluginField::getMidiEnabledForNode(AudioProcessorGraph::Node *node) const
 	//Find the Midi Input node.
 	for(i=0;i<signalPath->getNumFilters();++i)
 	{
-		midiInput = signalPath->getNode(i);
+		midiInput = signalPath->getNode(i).get();
 
 		if(midiInput->getProcessor()->getName() == "Midi Input")
 			break;
@@ -1173,7 +1173,7 @@ void PluginField::loadFromXml(XmlElement *patch)
 		{
 			NodeAndId n;
 
-			n.node = signalPath->getNode(i);
+			n.node = signalPath->getNode(i).get();
 			n.id = n.node->nodeID.uid;
 			tempNodes.add(n);
 		}

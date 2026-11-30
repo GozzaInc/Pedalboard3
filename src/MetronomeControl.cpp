@@ -48,38 +48,38 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
       denominatorLabel (0),
       separatorLabel (0)
 {
-    addAndMakeVisible (syncButton = new ToggleButton (L"syncButton"));
-    syncButton->setTooltip (L"Sync metronome playback to the main transport");
-    syncButton->setButtonText (L"Sync to main transport");
+    addAndMakeVisible (syncButton = new ToggleButton ("syncButton"));
+    syncButton->setTooltip ("Sync metronome playback to the main transport");
+    syncButton->setButtonText ("Sync to main transport");
     syncButton->addListener (this);
 
     addAndMakeVisible (playPauseButton = new DrawableButton ("playPauseButton", DrawableButton::ImageOnButtonBackground));
-    playPauseButton->setName (L"playPauseButton");
+    playPauseButton->setName ("playPauseButton");
 
-    addAndMakeVisible (accentFile = new FilenameComponent ("accentFile", File::nonexistent, true, false, false, "*.wav;*.aif", "", "<no file loaded>"));
-    accentFile->setName (L"accentFile");
+    addAndMakeVisible (accentFile = new FilenameComponent ("accentFile", File(), true, false, false, "*.wav;*.aif", "", "<no file loaded>"));
+    accentFile->setName ("accentFile");
 
-    addAndMakeVisible (accentLabel = new Label (L"accentLabel",
-                                                L"Accent:"));
+    addAndMakeVisible (accentLabel = new Label ("accentLabel",
+                                                "Accent:"));
     accentLabel->setFont (Font (15.0000f, Font::plain));
     accentLabel->setJustificationType (Justification::centredLeft);
     accentLabel->setEditable (false, false, false);
     accentLabel->setColour (TextEditor::textColourId, Colours::black);
     accentLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
-    addAndMakeVisible (clickFile = new FilenameComponent ("clickFile", File::nonexistent, true, false, false, "*.wav;*.aif", "", "<no file loaded>"));
-    clickFile->setName (L"clickFile");
+    addAndMakeVisible (clickFile = new FilenameComponent ("clickFile", File(), true, false, false, "*.wav;*.aif", "", "<no file loaded>"));
+    clickFile->setName ("clickFile");
 
-    addAndMakeVisible (clickLabel = new Label (L"clickLabel",
-                                               L"Click:"));
+    addAndMakeVisible (clickLabel = new Label ("clickLabel",
+                                               "Click:"));
     clickLabel->setFont (Font (15.0000f, Font::plain));
     clickLabel->setJustificationType (Justification::centredLeft);
     clickLabel->setEditable (false, false, false);
     clickLabel->setColour (TextEditor::textColourId, Colours::black);
     clickLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
 
-    addAndMakeVisible (numeratorLabel = new Label (L"numeratorLabel",
-                                                   L"4"));
+    addAndMakeVisible (numeratorLabel = new Label ("numeratorLabel",
+                                                   "4"));
     numeratorLabel->setFont (Font (Font::getDefaultSerifFontName(), 250.0000f, Font::bold));
     numeratorLabel->setJustificationType (Justification::centred);
     numeratorLabel->setEditable (true, true, false);
@@ -87,8 +87,8 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
     numeratorLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
     numeratorLabel->addListener (this);
 
-    addAndMakeVisible (denominatorLabel = new Label (L"denominatorLabel",
-                                                     L"4"));
+    addAndMakeVisible (denominatorLabel = new Label ("denominatorLabel",
+                                                     "4"));
     denominatorLabel->setFont (Font (Font::getDefaultSerifFontName(), 250.0000f, Font::bold));
     denominatorLabel->setJustificationType (Justification::centred);
     denominatorLabel->setEditable (true, true, false);
@@ -96,8 +96,8 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
     denominatorLabel->setColour (TextEditor::backgroundColourId, Colour (0x0));
     denominatorLabel->addListener (this);
 
-    addAndMakeVisible (separatorLabel = new Label (L"separatorLabel",
-                                                   L"/"));
+    addAndMakeVisible (separatorLabel = new Label ("separatorLabel",
+                                                   "/"));
     separatorLabel->setFont (Font (Font::getDefaultSerifFontName(), 250.0000f, Font::bold));
     separatorLabel->setJustificationType (Justification::centred);
     separatorLabel->setEditable (false, false, false);
@@ -115,11 +115,11 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
 								   Vectors::pausebutton_svgSize));
 	playPauseButton->setImages(playImage.get());
 	playPauseButton->setColour(DrawableButton::backgroundColourId,
-							   ColourScheme::getInstance().colours[L"Button Colour"]);
+							   ColourScheme::getInstance().colours["Button Colour"]);
 	playPauseButton->setColour(DrawableButton::backgroundOnColourId,
-							   ColourScheme::getInstance().colours[L"Button Colour"]);
+							   ColourScheme::getInstance().colours["Button Colour"]);
 	playPauseButton->addListener(this);
-	playPauseButton->setTooltip(L"Play/pause metronome");
+	playPauseButton->setTooltip("Play/pause metronome");
 
 	clickFile->addListener(this);
 	accentFile->addListener(this);
@@ -127,7 +127,7 @@ MetronomeControl::MetronomeControl (MetronomeProcessor *proc, bool editors)
 
 	tempstr << (int)processor->getParameter(MetronomeProcessor::Numerator);
 	numeratorLabel->setText(tempstr, dontSendNotification);
-	tempstr = L"";
+	tempstr = "";
 	tempstr << (int)processor->getParameter(MetronomeProcessor::Denominator);
 	denominatorLabel->setText(tempstr, dontSendNotification);
 
@@ -218,7 +218,7 @@ void MetronomeControl::resized()
 
 		tempstr << (int)(processor->getParameter(MetronomeProcessor::Numerator));
 		numeratorLabel->setText(tempstr, dontSendNotification);
-		tempstr = L"";
+		tempstr = "";
 		tempstr << (int)(processor->getParameter(MetronomeProcessor::Denominator));
 		denominatorLabel->setText(tempstr, dontSendNotification);
 		syncButton->setToggleState(processor->getParameter(MetronomeProcessor::SyncToMainTransport) > 0.5f, false);
@@ -322,7 +322,7 @@ void MetronomeControl::changeListenerCallback(ChangeBroadcaster *source)
 
 		tempstr << (int)(processor->getParameter(MetronomeProcessor::Numerator));
 		numeratorLabel->setText(tempstr, dontSendNotification);
-		tempstr = L"";
+		tempstr = "";
 		tempstr << (int)(processor->getParameter(MetronomeProcessor::Denominator));
 		denominatorLabel->setText(tempstr, dontSendNotification);
 		syncButton->setToggleState(processor->getParameter(MetronomeProcessor::SyncToMainTransport) > 0.5f, false);
@@ -370,7 +370,7 @@ BEGIN_JUCER_METADATA
                     params="&quot;playPauseButton&quot;, DrawableButton::ImageOnButtonBackground"/>
   <GENERICCOMPONENT name="accentFile" id="f1e80797e31ff742" memberName="accentFile"
                     virtualName="" explicitFocusOrder="0" pos="56 24 58M 24" class="FilenameComponent"
-                    params="&quot;accentFile&quot;, File::nonexistent, true, false, false, &quot;*.wav;*.aif&quot;, &quot;&quot;, &quot;&lt;no file loaded&gt;&quot;"/>
+                    params="&quot;accentFile&quot;, File(), true, false, false, &quot;*.wav;*.aif&quot;, &quot;&quot;, &quot;&lt;no file loaded&gt;&quot;"/>
   <LABEL name="accentLabel" id="9472b17c180344c3" memberName="accentLabel"
          virtualName="" explicitFocusOrder="0" pos="0 24 64 24" edTextCol="ff000000"
          edBkgCol="0" labelText="Accent:" editableSingleClick="0" editableDoubleClick="0"
@@ -378,7 +378,7 @@ BEGIN_JUCER_METADATA
          bold="0" italic="0" justification="33"/>
   <GENERICCOMPONENT name="clickFile" id="ac1e462a1246a2f2" memberName="clickFile"
                     virtualName="" explicitFocusOrder="0" pos="56 0 84M 24" class="FilenameComponent"
-                    params="&quot;clickFile&quot;, File::nonexistent, true, false, false, &quot;*.wav;*.aif&quot;, &quot;&quot;, &quot;&lt;no file loaded&gt;&quot;"/>
+                    params="&quot;clickFile&quot;, File(), true, false, false, &quot;*.wav;*.aif&quot;, &quot;&quot;, &quot;&lt;no file loaded&gt;&quot;"/>
   <LABEL name="clickLabel" id="e6e80ff93426bdf4" memberName="clickLabel"
          virtualName="" explicitFocusOrder="0" pos="0 0 48 24" edTextCol="ff000000"
          edBkgCol="0" labelText="Click:" editableSingleClick="0" editableDoubleClick="0"
