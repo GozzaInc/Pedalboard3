@@ -734,9 +734,9 @@ void MappingSlider::buttonClicked (Button* button)
     {
         sendDragStart();
 
-        if (button == incButton)
+        if (button == incButton.get())
             setValue (snapValue (getValue() + interval, false), true, true);
-        else if (button == decButton)
+        else if (button == decButton.get())
             setValue (snapValue (getValue() - interval, false), true, true);
 
         sendDragEnd();
