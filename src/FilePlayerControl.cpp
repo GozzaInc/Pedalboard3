@@ -201,19 +201,20 @@ void FilePlayerControl::buttonClicked (Button* buttonThatWasClicked)
 
     //[UserbuttonClicked_Post]
 	else if(buttonThatWasClicked == playPauseButton)
-	{
-		if(!playing)
-			playPauseButton->setImages(pauseImage);
-		else
-			playPauseButton->setImages(playImage);
-		playing = !playing;
-		processor->setParameter(FilePlayerProcessor::Play, 1.0f);
-	}
-	else if(buttonThatWasClicked == rtzButton)
-	{
-		processor->setParameter(FilePlayerProcessor::ReturnToZero, 1.0f);
-		fileDisplay->setReadPointer(0.0f);
-	}
+{
+    if(!playing)
+        playPauseButton->setImages(pauseImage.get());
+    else
+        playPauseButton->setImages(playImage.get());
+
+    playing = !playing;
+    processor->setParameter(FilePlayerProcessor::Play, 1.0f);
+}
+else if(buttonThatWasClicked == rtzButton)
+{
+    processor->setParameter(FilePlayerProcessor::ReturnToZero, 1.0f);
+    fileDisplay->setReadPointer(0.0f);
+}
     //[/UserbuttonClicked_Post]
 }
 
