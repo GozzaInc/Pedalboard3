@@ -169,7 +169,7 @@ void FilterGraph::addFilter(AudioPluginInstance *plugin, double x, double y)
         if(plugin != 0)
             node = graph.addNode(std::unique_ptr<AudioProcessor>(instance));
 
-        if(node != 0)
+        if (node != nullptr)
         {
             node->properties.set("x", x);
             node->properties.set("y", y);
